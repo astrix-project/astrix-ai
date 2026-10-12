@@ -3,9 +3,13 @@ Astrix AI - Local-First Unified CLI & Server Entry Point
 
 Commands:
   astrix check [path]        Executes local CPU AST & compiler check (0 server cost)
-  astrix synthesize [prompt] Runs the AI determinism loop (Ollama / Local LLM)
-  astrix serve               Launches local API server for VS Code Extension
+  astrix synthesize [prompt] Runs the AI determinism loop (Ollama / Local LLM / Claude / OpenAI)
+  astrix serve               Launches local API server for Web / VS Code Extension
+  astrix lsp                 Starts universal Language Server Protocol (LSP) for Cursor/Windsurf/VSCode
+  astrix pr-bot              Executes automated GitHub Pull Request Reviewer bot
+  astrix dataset             Manages fine-tuning dataset export (Alpaca, ShareGPT, HuggingFace)
   astrix init                Generates .astrixrc.json configuration file
+  astrix install-hooks       Installs local Git pre-commit hook
 """
 
 import argparse
@@ -16,9 +20,11 @@ import sys
 
 from astrix.agent.generator import AstrixCodeGenerator
 from astrix.agent.llm_provider import get_provider
+from astrix.agent.test_synthesizer import AstrixTestSynthesizer
 from astrix.compiler.base import CompilationResult
 from astrix.core.config import AstrixConfig
 from astrix.core.correction_loop import AstrixDeterminismLoop, AstrixDeterminismResult
+from astrix.core.dataset_collector import AstrixDatasetCollector
 from astrix.cli.formatters import render_banner, print_iteration_status, print_final_safe_output
 from astrix.cli.checker import run_local_code_check
 
@@ -46,7 +52,7 @@ def main():
     subparsers = parser.add_subparsers(dest="command", help="Command to execute")
 
     # Command 1: astrix check
-    check_parser = subparsers.add_parser("check", help="Run local AST & compiler checks on CPU (0 server cost)")
+    check_parser = subparsers.add_parser("check", help="Run local AST, compiler, and Security Sentry checks on CPU")
     check_parser.add_argument("path", type=str, nargs="?", default=".", help="Path to file or directory to scan")
     check_parser.add_argument("-v", "--verbose", action="store_true", help="Verbose logs")
 
@@ -54,26 +60,74 @@ def main():
     syn_parser = subparsers.add_parser("synthesize", help="Synthesize clean code via local AI determinism loop")
     syn_parser.add_argument("-p", "--prompt", type=str, required=True, help="Prompt description of target code")
     syn_parser.add_argument("-l", "--language", type=str, default="csharp", help="Target language (csharp, python, typescript, sql)")
-    syn_parser.add_argument("--provider", type=str, default="ollama", help="LLM provider (ollama, mock, openai, anthropic)")
+    syn_parser.add_argument("--provider", type=str, default="ollama", help="LLM provider (ollama, mock, openai, generic, anthropic, gemini)")
     syn_parser.add_argument("--model", type=str, default="qwen2.5-coder:1.5b", help="Model name")
+    syn_parser.add_argument("--base-url", type=str, default=None, help="Custom endpoint URL for OpenAI-compatible providers (vLLM, DeepSeek, LocalAI)")
     syn_parser.add_argument("-r", "--max-retries", type=int, default=5, help="Max self-correction retries")
     syn_parser.add_argument("-o", "--output", type=str, default=None, help="Save verified code to file")
+    syn_parser.add_argument("--with-tests", action="store_true", help="Auto-synthesize unit tests and verify in Dynamic Sandbox")
 
     # Command 3: astrix serve
-    serve_parser = subparsers.add_parser("serve", help="Launch background API server for VS Code Extension")
+    serve_parser = subparsers.add_parser("serve", help="Launch background API server")
     serve_parser.add_argument("--port", type=int, default=8000, help="Port to listen on (default: 8000)")
 
-    # Command 5: astrix install-hooks
-    subparsers.add_parser("install-hooks", help="Install local Git pre-commit hook to block broken commits")
+    # Command 4: astrix lsp
+    subparsers.add_parser("lsp", help="Start Universal Language Server Protocol (LSP) for Cursor, Windsurf, VS Code")
+
+    # Command 5: astrix pr-bot
+    subparsers.add_parser("pr-bot", help="Run GitHub Pull Request Reviewer and Security Sentry bot")
+
+    # Command 6: astrix dataset
+    ds_parser = subparsers.add_parser("dataset", help="Manage fine-tuning dataset collected from self-correction loops")
+    ds_sub = ds_parser.add_subparsers(dest="ds_action", help="Dataset action")
+    ds_sub.add_parser("stats", help="Show dataset statistics")
+    ds_exp = ds_sub.add_parser("export", help="Export dataset for fine-tuning")
+    ds_exp.add_argument("--format", type=str, default="alpaca", choices=["alpaca", "sharegpt", "huggingface"], help="Format")
+    ds_exp.add_argument("--out", type=str, default="astrix_finetune.json", help="Output file path")
+
+    # Command 7: astrix init
+    subparsers.add_parser("init", help="Generate .astrixrc.json configuration file")
+
+    # Command 8: astrix install-hooks
+    subparsers.add_parser("install-hooks", help="Install local Git pre-commit hook")
 
     args = parser.parse_args()
 
-    # Default to check command if no command supplied
     if not args.command:
         run_check_cmd()
         return
 
-    if args.command == "install-hooks":
+    if args.command == "check":
+        is_clean, scanned, errors, _ = run_local_code_check(args.path, verbose=args.verbose)
+        sys.exit(0 if is_clean else 1)
+
+    elif args.command == "lsp":
+        from astrix.cli.lsp_server import run_lsp_server
+        run_lsp_server()
+
+    elif args.command == "pr-bot":
+        from astrix.cli.pr_bot import run_pr_bot
+        sys.exit(run_pr_bot())
+
+    elif args.command == "dataset":
+        collector = AstrixDatasetCollector()
+        if args.ds_action == "stats" or not args.ds_action:
+            stats = collector.get_statistics()
+            print("\n📊 ASTRIX FINE-TUNING DATASET STATISTICS")
+            print("========================================")
+            print(f"[*] Total Logged Correction Pairs: {stats['total_samples']}")
+            print(f"[*] File Size: {stats['file_size_kb']} KB")
+            print("[*] Languages Breakdown:")
+            for l, c in stats.get("languages", {}).items():
+                print(f"    - {l}: {c} sample(s)")
+            print("")
+            sys.exit(0)
+        elif args.ds_action == "export":
+            count = collector.export_dataset(output_path=args.out, export_format=args.format)
+            print(f"[✔] Successfully exported {count} self-correction samples to '{args.out}' in [{args.format.upper()}] format.")
+            sys.exit(0)
+
+    elif args.command == "install-hooks":
         git_dir = os.path.join(os.getcwd(), ".git")
         if not os.path.exists(git_dir):
             print("[!] Error: No .git directory found in current path.")
@@ -99,10 +153,6 @@ def main():
         print(f"[✔] Installed Git pre-commit hook: {hook_path}")
         sys.exit(0)
 
-    if args.command == "check":
-        is_clean, scanned, errors, _ = run_local_code_check(args.path, verbose=args.verbose)
-        sys.exit(0 if is_clean else 1)
-
     elif args.command == "init":
         config_path = os.path.join(os.getcwd(), ".astrixrc.json")
         default_config = {
@@ -110,11 +160,14 @@ def main():
             "provider": "ollama",
             "model": "qwen2.5-coder:1.5b",
             "maxRetries": 5,
-            "rules": {
-                "strictTypes": True,
-                "allowUnusedImports": False,
-                "requireJoinOnClauses": True,
-                "blockDangerousDelete": True
+            "security": {
+                "blockSecrets": True,
+                "blockDangerousEval": True,
+                "blockSqlInjection": True
+            },
+            "sandbox": {
+                "enabled": True,
+                "timeoutSeconds": 3.0
             }
         }
         with open(config_path, "w", encoding="utf-8") as f:
@@ -137,7 +190,11 @@ def main():
             output_path=args.output
         )
 
-        provider = get_provider(args.provider, model_name=args.model)
+        kwargs = {}
+        if args.base_url:
+            kwargs["base_url"] = args.base_url
+
+        provider = get_provider(args.provider, model_name=args.model, **kwargs)
         generator = AstrixCodeGenerator(provider)
 
         def status_cb(attempt, file_name, comp_res):
@@ -154,6 +211,14 @@ def main():
                 total_attempts=result.total_attempts,
                 duration_ms=result.total_duration_ms
             )
+
+            # Auto-Synthesize Unit Tests if requested
+            if args.with_tests:
+                print("\n🧪 Synthesizing and running automated unit tests in sandbox...")
+                test_synth = AstrixTestSynthesizer(provider=provider)
+                test_res = test_synth.generate_and_verify(result.final_code, language=result.language)
+                print(f"[*] {test_res.summary}")
+
             if args.output:
                 with open(args.output, "w", encoding="utf-8") as f:
                     f.write(result.final_code)

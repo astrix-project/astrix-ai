@@ -15,7 +15,9 @@ from typing import List, Dict, Any, Optional, Callable
 from astrix.agent.generator import AstrixCodeGenerator, AstrixGeneratedCode
 from astrix.compiler.base import BaseCompilerEngine, CompilationResult, Diagnostic
 from astrix.compiler.factory import CompilerEngineFactory
+from astrix.compiler.security_sentry import SecuritySentry
 from astrix.core.config import AstrixConfig
+from astrix.core.dataset_collector import AstrixDatasetCollector
 
 logger = logging.getLogger("Astrix.DeterminismLoop")
 
@@ -61,6 +63,8 @@ class AstrixDeterminismLoop:
         self.generator = generator
         self.config = config or AstrixConfig()
         self.status_callback = status_callback  # Callback for CLI status updates
+        self.security_sentry = SecuritySentry()
+        self.dataset_collector = AstrixDatasetCollector()
 
     def execute(self, user_request: str, target_language: str = "csharp") -> AstrixDeterminismResult:
         """
@@ -108,6 +112,13 @@ class AstrixDeterminismLoop:
 
             # Layer 2: In-Memory AST & Compiler Analysis
             comp_result: CompilationResult = compiler_engine.compile_and_analyze(generated_code_obj.code)
+            
+            # Layer 2.5: Security & Secret Sentry Analysis
+            sec_diags = self.security_sentry.scan(generated_code_obj.code, target_language)
+            if sec_diags:
+                comp_result.diagnostics.extend(sec_diags)
+                comp_result.is_success = False
+
             iter_duration = (time.perf_counter() - iter_start) * 1000
 
             # Record iteration history
@@ -129,6 +140,17 @@ class AstrixDeterminismLoop:
             if comp_result.is_success:
                 total_time = (time.perf_counter() - start_time) * 1000
                 logger.info(f"Determinism loop PASSED on attempt {current_attempt}!")
+
+                # Log successful self-correction pair for fine-tuning dataset
+                if current_attempt > 1 and error_log_for_correction:
+                    self.dataset_collector.log_correction_sample(
+                        language=target_language,
+                        user_prompt=user_request,
+                        error_log=error_log_for_correction,
+                        attempt=current_attempt,
+                        corrected_code=generated_code_obj.code
+                    )
+
                 return AstrixDeterminismResult(
                     is_success=True,
                     final_code=generated_code_obj.code,

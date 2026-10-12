@@ -13,6 +13,7 @@ from typing import List, Dict, Any, Tuple
 
 from astrix.compiler.factory import CompilerEngineFactory
 from astrix.compiler.base import CompilationResult, DiagnosticSeverity
+from astrix.compiler.security_sentry import SecuritySentry
 
 SUPPORTED_EXTENSIONS = {
     ".cs": "csharp",
@@ -39,8 +40,8 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
             files_to_scan.append((target_path, SUPPORTED_EXTENSIONS[ext]))
     elif os.path.isdir(target_path):
         for root, dirs, files in os.walk(target_path):
-            # Skip hidden folders, venv, node_modules, build outputs
-            dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('venv', 'node_modules', 'bin', 'obj', 'dist', '__pycache__')]
+            # Skip hidden folders, venv, node_modules, build outputs, private web public/storage
+            dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('venv', 'node_modules', 'bin', 'obj', 'dist', '__pycache__', 'public', 'storage')]
             for file in files:
                 ext = os.path.splitext(file)[1].lower()
                 if ext in SUPPORTED_EXTENSIONS:
@@ -60,6 +61,8 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
     print(f"[*] Target Path: {os.path.abspath(target_path)}")
     print(f"[*] Files Queued: {total_scanned} files | Engine: Local CPU (0 Server Cost)\n")
 
+    security_sentry = SecuritySentry()
+
     for file_path, lang in files_to_scan:
         rel_path = os.path.relpath(file_path, target_path) if os.path.isdir(target_path) else os.path.basename(file_path)
         
@@ -69,6 +72,8 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
 
             engine = CompilerEngineFactory.get_engine(lang)
             comp_res: CompilationResult = engine.compile_and_analyze(code_content)
+            sec_diags = security_sentry.scan(code_content, lang) if "test" not in rel_path else []
+            comp_res.diagnostics.extend(sec_diags)
 
             error_count = sum(1 for d in comp_res.diagnostics if d.severity == DiagnosticSeverity.ERROR)
             warning_count = sum(1 for d in comp_res.diagnostics if d.severity == DiagnosticSeverity.WARNING)

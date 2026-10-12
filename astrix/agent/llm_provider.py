@@ -1,8 +1,13 @@
 """
 Astrix AI - Layer 1 LLM Provider Abstractions
 
-Abstracts connections to various LLM backends (Mock, Ollama, OpenAI, Anthropic).
-Provides a uniform interface for code generation requests.
+Abstracts connections to various LLM backends:
+- Mock: Offline deterministic tests
+- Ollama: Local CUDA GPU models
+- OpenAI: Official OpenAI API (GPT-4o, o1, etc.)
+- GenericOpenAI: Universal OpenAI-compatible API for DeepSeek, vLLM, Groq, LMStudio, Together AI
+- Anthropic: Claude 3.5 Sonnet
+- Gemini: Google Gemini 1.5 Pro / 2.0 Flash
 """
 
 from abc import ABC, abstractmethod
@@ -31,6 +36,12 @@ class BaseLLMProvider(ABC):
         """
         pass
 
+    def query(self, prompt: str) -> str:
+        """
+        Convenience method to query the LLM without explicit system prompt.
+        """
+        return self.generate("You are an expert AI software engineer.", prompt)
+
 
 class MockLLMProvider(BaseLLMProvider):
     """
@@ -57,7 +68,7 @@ class MockLLMProvider(BaseLLMProvider):
         
         if is_python:
             if self.simulate_errors and self.call_count == 1:
-                # Attempt 1: Has an undefined variable and syntax error to test self-correction loop
+                # Attempt 1: Has an undefined variable to test self-correction loop
                 return json.dumps({
                     "file_name": "data_processor.py",
                     "language": "python",
@@ -93,7 +104,6 @@ class MockLLMProvider(BaseLLMProvider):
         else:
             # C# Mock Scenario
             if self.simulate_errors and self.call_count == 1:
-                # Attempt 1: Missing 'using System.Text.Json;' causing CS0246, and missing var definition CS0103
                 return json.dumps({
                     "file_name": "OrderService.cs",
                     "language": "csharp",
@@ -102,16 +112,13 @@ class MockLLMProvider(BaseLLMProvider):
                         "    public class OrderService\n    {\n"
                         "        public string ProcessOrder(int orderId)\n        {\n"
                         "            var data = new { Id = orderId, Status = \"Completed\" };\n"
-                        "            // Missing using System.Text.Json;\n"
                         "            string json = JsonSerializer.Serialize(data);\n"
-                        "            Console.WriteLine(logMessage); // Undefined symbol 'logMessage'\n"
+                        "            Console.WriteLine(logMessage);\n"
                         "            return json;\n"
                         "        }\n"
-                        "    }\n}\n"
                     )
                 })
             else:
-                # Attempt 2+: Clean, 100% valid C# code passing Roslyn inspection
                 return json.dumps({
                     "file_name": "OrderService.cs",
                     "language": "csharp",
@@ -130,6 +137,51 @@ class MockLLMProvider(BaseLLMProvider):
                         "    }\n}\n"
                     )
                 })
+
+
+class GenericOpenAIProvider(BaseLLMProvider):
+    """
+    Universal OpenAI-Compatible API Provider.
+    Works with DeepSeek, vLLM, Groq, LMStudio, Together AI, Mistral, LocalAI.
+    """
+
+    def __init__(
+        self,
+        model_name: str = "deepseek-coder",
+        api_key: Optional[str] = None,
+        base_url: Optional[str] = None
+    ):
+        super().__init__(
+            model_name,
+            api_key or os.getenv("OPENAI_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or "dummy-key"
+        )
+        self.base_url = (base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+
+    def generate(self, system_prompt: str, prompt: str) -> str:
+        url = f"{self.base_url}/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        payload = {
+            "model": self.model_name,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            "temperature": 0.1
+        }
+        try:
+            res = requests.post(url, headers=headers, json=payload, timeout=90)
+            res.raise_for_status()
+            return res.json()["choices"][0]["message"]["content"]
+        except Exception as e:
+            # Fallback without json_object if backend does not support response_format
+            payload.pop("response_format", None)
+            res = requests.post(url, headers=headers, json=payload, timeout=90)
+            res.raise_for_status()
+            return res.json()["choices"][0]["message"]["content"]
 
 
 class OllamaProvider(BaseLLMProvider):
@@ -158,50 +210,22 @@ class OllamaProvider(BaseLLMProvider):
             return res.json().get("response", "")
         except Exception as e:
             if format_json:
-                logger.warning(f"Ollama API request with format='json' failed: {e}. Retrying without format parameter...")
                 payload.pop("format", None)
                 try:
                     res = requests.post(url, json=payload, timeout=180)
                     res.raise_for_status()
                     return res.json().get("response", "")
                 except Exception as e2:
-                    logger.error(f"Ollama fallback request failed: {e2}")
                     raise RuntimeError(f"Ollama connection failed: {e2}")
-            logger.error(f"Ollama API request failed: {e}")
             raise RuntimeError(f"Ollama connection failed: {e}")
 
 
-class OpenAIProvider(BaseLLMProvider):
+class OpenAIProvider(GenericOpenAIProvider):
     """
-    OpenAI API Provider (gpt-4o, gpt-4-turbo).
+    Official OpenAI API Provider (gpt-4o, gpt-4-turbo).
     """
-
     def __init__(self, model_name: str = "gpt-4o", api_key: Optional[str] = None):
-        super().__init__(model_name, api_key or os.getenv("OPENAI_API_KEY"))
-        if not self.api_key:
-            logger.warning("OPENAI_API_KEY is not set.")
-
-    def generate(self, system_prompt: str, prompt: str) -> str:
-        if not self.api_key:
-            raise ValueError("OPENAI_API_KEY is required for OpenAIProvider.")
-            
-        url = "https://api.openai.com/v1/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
-        payload = {
-            "model": self.model_name,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": prompt}
-            ],
-            "temperature": 0.1
-        }
-        res = requests.post(url, headers=headers, json=payload, timeout=60)
-        res.raise_for_status()
-        return res.json()["choices"][0]["message"]["content"]
+        super().__init__(model_name=model_name, api_key=api_key, base_url="https://api.openai.com/v1")
 
 
 class AnthropicProvider(BaseLLMProvider):
@@ -279,9 +303,13 @@ def get_provider(provider_type: str, model_name: str = "mock-gpt-4o", **kwargs) 
         return OllamaProvider(model_name=model_name, **kwargs)
     elif provider_type == "openai":
         return OpenAIProvider(model_name=model_name, **kwargs)
+    elif provider_type in ("generic", "deepseek", "vllm", "groq", "together"):
+        return GenericOpenAIProvider(model_name=model_name, **kwargs)
     elif provider_type in ("anthropic", "claude"):
         return AnthropicProvider(model_name=model_name, **kwargs)
     elif provider_type in ("gemini", "google"):
         return GeminiProvider(model_name=model_name, **kwargs)
     else:
-        raise ValueError(f"Unsupported provider type: '{provider_type}'. Supported: mock, ollama, openai, anthropic, gemini")
+        raise ValueError(
+            f"Unsupported provider type: '{provider_type}'. Supported: mock, ollama, openai, generic, deepseek, vllm, groq, anthropic, gemini"
+        )

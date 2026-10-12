@@ -43,6 +43,7 @@ env/
 *.log
 *.sqlite
 *.sqlite3
+*.jsonl
 storage/
 
 # 5. OS & Editor Artifacts
