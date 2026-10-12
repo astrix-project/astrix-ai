@@ -1,0 +1,57 @@
+# =========================================================================
+# Astrix AI - Official Open-Source Git Ignore Configuration
+# Protects private credentials, server deployments, caches, and build artifacts
+# =========================================================================
+
+# 1. Private Enterprise Web Platform & Hosting (Keep private on cPanel)
+astrix/src/
+astrix/public/
+astrix/storage/
+astrix/vendor/
+astrix/router.php
+astrix/.htaccess
+astrix/composer.json
+astrix/composer.lock
+astrix/start-localhost.bat
+start-localhost.bat
+astrix.zip
+astrix_web_studio.html
+
+# 2. Python Caches, Virtual Environments & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+.venv/
+venv/
+ENV/
+env/
+
+# 3. Secrets, Keys & Environment Variables
+.env
+.env.*
+*.secret
+*.pem
+*.key
+*.cert
+
+# 4. Logs, Databases & Temporary Files
+*.log
+*.sqlite
+*.sqlite3
+storage/
+
+# 5. OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.swp
+*~

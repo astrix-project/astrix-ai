@@ -1,0 +1,50 @@
+{
+  "name": "astrix-vscode-extension",
+  "displayName": "Astrix AI — Local Deterministic Code Guard",
+  "description": "Zero-server-cost local compiler verification & AI determinism loop for VS Code.",
+  "version": "1.0.0",
+  "publisher": "astrix-ai",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Testing"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:csharp",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:sql"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "astrix.checkFile",
+        "title": "Astrix: Verify Current File (Local CPU)"
+      },
+      {
+        "command": "astrix.checkWorkspace",
+        "title": "Astrix: Verify Workspace (Zero Server Cost)"
+      }
+    ],
+    "configuration": {
+      "title": "Astrix AI",
+      "properties": {
+        "astrix.provider": {
+          "type": "string",
+          "default": "ollama",
+          "description": "Local LLM Provider (ollama, mock, openai)"
+        },
+        "astrix.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:1.5b",
+          "description": "Model identifier"
+        }
+      }
+    }
+  }
+}
