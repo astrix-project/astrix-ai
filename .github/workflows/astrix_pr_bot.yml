@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   astrix-pr-review:
+    name: Astrix Deterministic PR Gatekeeper
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -20,12 +21,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Dependencies
+      - name: Install Astrix Code Engine
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          pip install astrix-code
 
       - name: Run Astrix Deterministic PR Reviewer Bot
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python -m astrix.cli.pr_bot
+          astrix-pr-bot

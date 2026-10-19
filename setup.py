@@ -1,19 +1,27 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="astrix-ai",
-    version="1.0.0",
-    description="Astrix AI - Local-First AST & Compiler-Backed Deterministic Code Engine",
+    name="astrix-code",
+    version="1.1.0",
+    description="Astrix Code - Local-First AST & Compiler-Backed Deterministic AI Code Engine (Supported by NVIDIA Inception)",
     author="Astrix AI Team",
-    packages=find_packages(),
+    author_email="info@astrix.com.tr",
+    packages=find_packages(
+        include=["astrix", "astrix.*"],
+        exclude=["astrix.public*", "astrix.src*", "astrix.storage*", "astrix.vendor*"]
+    ),
     python_requires=">=3.8",
     install_requires=[
         "requests>=2.28.0",
-        "pyodbc>=5.0.0",
+        "rich>=13.0.0",
     ],
+    extras_require={
+        "database": ["pyodbc>=5.0.0"],
+    },
     entry_points={
         "console_scripts": [
             "astrix=astrix.cli.main:main",
+            "astrix-code=astrix.cli.main:main",
             "astrix-check=astrix.cli.main:run_check_cmd",
         ],
     },
@@ -23,5 +31,6 @@ setup(
         "Operating System :: OS Independent",
         "Topic :: Software Development :: Compilers",
         "Topic :: Software Development :: Quality Assurance",
+        "Topic :: Security",
     ],
 )

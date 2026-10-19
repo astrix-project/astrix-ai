@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrix AI &bull; Yönetici Sunumu (Pitch Deck) &bull; NVIDIA Inception Programı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------
+       Executive Print Dimensions: A4 Landscape (297mm x 210mm)
+       Tight, High-Density Industrial Aesthetic
+       ------------------------------------------------------------- */
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: #0d121c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-inner: rgba(255, 255, 255, 0.03);
+      --accent-cyan: #00e5ff;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-nvidia: #76b900;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background-color: #020306;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 30px 0;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        padding: 0 !important;
+        gap: 0 !important;
+        background: transparent !important;
+      }
+      .slide-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Floating Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      gap: 12px;
+      background: rgba(13, 17, 26, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+    }
+    .btn-print {
+      background: linear-gradient(135deg, #76b900, #00e5ff);
+      color: #000;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(118, 185, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-print:hover {
+      transform: scale(1.02);
+    }
+
+    /* Slide Canvas */
+    .slide-container {
+      width: 297mm;
+      height: 210mm;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 4% 6%, rgba(0, 229, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 96% 94%, rgba(118, 185, 0, 0.035) 0%, transparent 45%);
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      padding: 28px 40px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--accent-cyan);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Headings */
+    .slide-title-wrap {
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .slide-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.18;
+    }
+    .slide-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    /* Body Flex Area (prevents floating in center) */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 9.5px;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; flex: 1; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; flex: 1; }
+    .grid-split-rev { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; flex: 1; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      position: relative;
+    }
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-bottom {
+      margin-top: auto;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .matrix-table th {
+      text-align: left;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #94a3b8;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+    }
+    .matrix-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 10.8px;
+    }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .badge-pass { color: var(--accent-emerald); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .badge-fail { color: var(--accent-rose); font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+    /* Code Terminal Display */
+    .terminal-box {
+      background: #05070c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      color: #cbd5e1;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px;
+      color: #64748b;
+    }
+    .terminal-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    .badge-nvidia { background: rgba(118, 185, 0, 0.1); border: 1px solid rgba(118, 185, 0, 0.3); color: #76b900; }
+    .badge-cyan { background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); color: #00e5ff; }
+    .badge-purple { background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #a855f7; }
+    .badge-rose { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #f43f5e; }
+    .badge-emerald { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981; }
+
+    /* Flowchart Loop Styles (Slide 3) */
+    .flow-loop-box {
+      background: #050811;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      position: relative;
+    }
+    .flow-step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 6px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .flow-step-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    /* Real Code Diff Styles (Slide 3) */
+    .diff-container {
+      background: #04060b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      line-height: 1.45;
+    }
+    .diff-block {
+      background: #070a12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 6px 9px;
+      overflow: hidden;
+    }
+    .diff-err-line {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .diff-fix-line {
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.16);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* Horizontal Bar Chart (Slide 6) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      padding: 9px 12px;
+    }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 88px 1fr 52px;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+    }
+    .bar-track {
+      background: rgba(255, 255, 255, 0.06);
+      height: 9px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* NVIDIA Architecture Diagram (Slide 8) */
+    .arch-container {
+      background: #04060b;
+      border: 1px solid rgba(118, 185, 0, 0.28);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* LSP Editor Mockup (Slide 9) */
+    .ide-window {
+      background: #080c14;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      height: 100%;
+    }
+    .ide-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 9.5px;
+      color: #94a3b8;
+    }
+    .ide-code-area {
+      padding: 7px 10px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .ide-tooltip {
+      background: #111827;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin-top: 4px;
+      font-size: 9.2px;
+      color: #fca5a5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    /* Horizontal Roadmap Timeline (Slide 11) */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 12px;
+    }
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 36px;
+      right: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, #00e5ff 0%, #76b900 33%, #a855f7 66%, #10b981 100%);
+      z-index: 1;
+    }
+    .timeline-station {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #07090e;
+      border: 2px solid #00e5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Button -->
+  <div class="action-bar no-print">
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zm1 2h4v2H6V3zm6 8v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2h8zm1-3a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+      PDF Olarak Kaydet (Ctrl + P)
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 1: KAPAK
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">NVIDIA INCEPTION ADAYI</span>
+      </div>
+      <div class="slide-num">01 / 12</div>
+    </div>
+
+    <div class="slide-body" style="justify-content: center; gap: 20px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--accent-nvidia); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.04em;">
+          &bull; HIZLANDIRILMIŞ YEREL DERLEYİCİ ALTYAPISI
+        </div>
+        <h1 style="font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 14px;">
+          Yapay Zeka Kod Üretiminde Derleme ve Şema Hatalarını Çalışma Alanına Yazılmadan Önce Engelleme
+        </h1>
+        <p style="font-size: 16px; color: var(--text-muted); max-width: 86%; line-height: 1.5; margin-bottom: 22px;">
+          Modelden bağımsız (LLM-Agnostic), bellek içi derleyici ve güvenlik kalkanı. Ham model çıkarımlarını yakalar; yerel Roslyn C#, Python AST ve MS SQL şema kilitlerini doğrular ve geçersiz kodu diske yazılmadan önce yerel olarak kendi kendine düzeltir.
+        </p>
+
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+          <div class="badge badge-nvidia" style="padding: 6px 14px; font-size: 11.5px;">
+            Hedef Yığın: NVIDIA TensorRT-LLM &bull; Triton Inference Server &bull; Yerel CUDA
+          </div>
+          <div class="badge badge-cyan" style="padding: 6px 14px; font-size: 11.5px;">
+            Hava Boşluklu &bull; Yerel Modda Sıfır Ağ Çıkışı &bull; Açık Çekirdekli Mimari
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Proof Strip -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); padding: 12px 16px; border-radius: 8px;">
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">REGRESYON TEST YATAĞI</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-rose); margin-top: 2px;">10/10 Engellendi*</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">AST MOTOR GECİKMESİ (SICAK)</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-cyan); margin-top: 2px;">&lt;2.5ms / Geçiş</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">DAĞITIM MİMARİSİ</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;">Hava Boşluklu & Yerel</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">DONANIM KAPLAMI</div>
+          <div style="font-size: 17px; font-weight: 800; color: #fff; margin-top: 2px;">GTX 1660 <span style="font-size:11px; color:#94a3b8; font-weight:500;">(Uç/Edge)</span> &bull; H100 <span style="font-size:11px; color:#94a3b8; font-weight:500;">(Hedef)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ASTRIX AI &bull; YÖNETİCİ SUNUMU (*Özel Hazırlanmış 10 Hata Enjeksiyon Testi)</span>
+      <span>astrix.com.tr &bull; info@astrix.com.tr</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 2: SORUN TANIMI
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-rose); border-color: rgba(244,63,94,0.3);">SORUN TANIMI</span>
+      </div>
+      <div class="slide-num">02 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Canlı Sistemlerde Olasılıksal Kod Kırılganlığı</h2>
+      <p class="slide-subtitle">LLM'ler bir sonraki en olası belirteci (token) tahmin eder — derleyici kapsamları, şema kilitleri veya bellek sınırları hakkında hiçbir yerel algıları yoktur.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">01 &bull; DERLEME HATALARI</div>
+            <div class="card-title">Yüksek İlk-Geçiş Derleme Hata Oranları</div>
+            <div class="card-desc">Öncü ve açık kaynaklı kodlama LLM'leri; eksik importlar, bildirilmemiş tipler (CS0246) veya tanımsız semboller (CS0103) nedeniyle yerel derleme doğrulamasında sık sık başarısız olan kodlar üretir.</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Gözlemlenen Örüntü:</strong> LLM'ler rutin olarak bildirilmemiş tipler (CS0246), tanımsız semboller (CS0103) ve eksik bağımlılıklarla kod üretir.
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">02 &bull; SIFIR HATA TOLERANSLI SEKTÖRLER</div>
+            <div class="card-title">Şema ve İlişkisel Veritabanı Uyuşmazlığı</div>
+            <div class="card-desc">Bankacılık, ERP ve sağlık altyapıları katı tipli ilişkisel veritabanlarıyla çalışır. Modeller, canlı şema doğrulamasında başarısız olan var olmayan sütunlar, hatalı yabancı anahtarlar veya parametresiz sorgular uydurur.</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Canlı Sistem Etkisi:</strong> Sessiz mantık ve şema uyuşmazlıkları, çalışma zamanında işlem geri almalarına (rollback) ve kilitlenmelere yol açar.
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">03 &bull; GÜVENLİK VE UYUM RİSKLERİ</div>
+            <div class="card-title">Kazara Anahtar Sızıntıları ve Enjeksiyon Açıkları</div>
+            <div class="card-desc">Modeller farkında olmadan kod içine gömülü test API anahtarları (AWS, OpenAI tokenları), dinamik `eval()` çağrıları veya standart kod incelemelerinden kaçabilen temizlenmemiş dize eklemeleri önerir.</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Mevzuat ve Uyum Açığı:</strong> Regüle edilen kurumların otonom kodlama ajanlarını benimsemesinin önündeki en büyük engeldir.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>KURUMSAL KOD KIRILGANLIĞI</span>
+      <span>OLASILIKLI LLM'LER İLE KATI DERLEYİCİLERİ BİRLEŞTİRME</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 3: ÇÖZÜM YOLU
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">ÇÖZÜM YOLU</span>
+      </div>
+      <div class="slide-num">03 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Astrix Determinizm Döngüsü</h2>
+      <p class="slide-subtitle">Derleme hatalarını yerel olarak yakalayan ve geliştiriciye sunulmadan önce LLM ile kendi kendini düzelten kapalı devre derleyici kalkanı.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <!-- Visual Flowchart Diagram -->
+        <div class="flow-loop-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="color:var(--accent-cyan); font-weight:700; font-size:12.5px; font-family:'JetBrains Mono',monospace;">
+              KAPALI DEVRE BEKÇİ AKIŞI
+            </div>
+            <span class="badge badge-cyan">Bellek İçi Müdahale</span>
+          </div>
+
+          <!-- Flow Step 1: Model -->
+          <div class="flow-step" style="border-color:rgba(0,229,255,0.3); background:rgba(0,229,255,0.04);">
+            <div class="flow-step-icon" style="background:rgba(0,229,255,0.2); color:#00e5ff;">01</div>
+            <div style="flex:1;">
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Üretken LLM (Yerel CUDA / Bulut)</div>
+              <div style="font-size:10px; color:#94a3b8;">İstemden üretilen çıkarım akışı &bull; Ham, doğrulanmamış belirteç (token) çıktısı</div>
+            </div>
+          </div>
+
+          <!-- Down Arrow 1 -->
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; color:#00e5ff; font-family:'JetBrains Mono',monospace; font-size:9.5px; margin:-2px 0;">
+            <span style="font-size:12px; font-weight:900;">&darr;</span>
+            <span style="color:#94a3b8;">Satır İçi Akış Müdahalesi (&lt;2.5ms AST ayrıştırma)</span>
+          </div>
+
+          <!-- Flow Step 2: Sentry Gate -->
+          <div class="flow-step" style="border-color:rgba(168,85,247,0.35); background:rgba(168,85,247,0.04);">
+            <div class="flow-step-icon" style="background:rgba(168,85,247,0.2); color:#a855f7;">02</div>
+            <div style="flex:1;">
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Astrix Bellek İçi Sentry (Katman 2 &amp; 2.5)</div>
+              <div style="font-size:10px; color:#94a3b8;">Roslyn C# &amp; Python AST &bull; MS SQL Şema Kilidi &bull; Güvenlik &amp; Sır Taraması</div>
+            </div>
+          </div>
+
+          <!-- Down Arrow 2 -->
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; color:#a855f7; font-family:'JetBrains Mono',monospace; font-size:9.5px; margin:-2px 0;">
+            <span style="font-size:12px; font-weight:900;">&darr;</span>
+            <span style="color:#94a3b8;">Deterministik Derleyici &amp; Şema Bekçisi Değerlendirmesi</span>
+          </div>
+
+          <!-- Branching Gate (Fork) -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <!-- Loop Back (Failed) -->
+            <div style="border:1px solid rgba(244,63,94,0.35); background:rgba(244,63,94,0.04); border-radius:6px; padding:7px 9px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="color:var(--accent-rose); font-weight:700; font-size:10.5px; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:4px;">
+                  <span>&#10006;</span> HATA YAKALANDI
+                </div>
+                <div style="font-size:9.5px; color:#fda4af; margin-top:2px; line-height:1.35;">
+                  Derleyici teşhisleri (CS0246, SQL hataları) yapılandırılmış onarım istemine dönüştürülür.
+                </div>
+              </div>
+              <div style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#f43f5e; display:flex; align-items:center; gap:4px; font-weight:600;">
+                <span>&#8634;</span>
+                <span>Geri Besleme Döngüsü (1.6ms &ndash; 3.0ms LLM hariç)</span>
+              </div>
+            </div>
+
+            <!-- Pass Forward (Clean) -->
+            <div style="border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.04); border-radius:6px; padding:7px 9px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="color:var(--accent-emerald); font-weight:700; font-size:10.5px; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:4px;">
+                  <span>&#10004;</span> TEMİZ GEÇİŞ
+                </div>
+                <div style="font-size:9.5px; color:#86efac; margin-top:2px; line-height:1.35;">
+                  Sıfır derleme uyarısı, geçerli şema kilitleri ve güvenli dinamik sandbox çıkış kodları.
+                </div>
+              </div>
+              <div style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#10b981; display:flex; align-items:center; gap:4px; font-weight:600;">
+                <span>&#8594;</span>
+                <span>Çalışma Alanına / Diske Yaz</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Footer Note -->
+          <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); padding:5px 8px; border-radius:5px; font-size:9.5px; color:#94a3b8; display:flex; justify-content:space-between; margin-top:2px;">
+            <span>&bull; Yerel Modda Hava Boşluklu (Sıfır Ağ Çıkışı)</span>
+            <span style="color:#00e5ff; font-family:'JetBrains Mono',monospace;">Doğrulama: 1.6ms &ndash; 3.0ms / döngü (LLM hariç)</span>
+          </div>
+        </div>
+
+        <!-- Illustrative Before / After Code Diff -->
+        <div class="diff-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+            <div style="color:#fff; font-weight:700; font-size:11.8px; font-family:'JetBrains Mono',monospace;">
+              Örnek Gösterim: C# Roslyn Kendi Kendini Onarma
+            </div>
+            <span class="badge badge-emerald">Birim Test Düzeneği &bull; Mock Sağlayıcı</span>
+          </div>
+
+          <!-- Pass 1: Raw LLM Output (Failed) -->
+          <div class="diff-block">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="color:#fda4af; font-weight:700;">[Pass 1: Ham LLM Çıktısı &bull; Müdahale Edildi]</span>
+              <span style="color:#f43f5e; font-size:9px;">CS0246 &bull; CS0103</span>
+            </div>
+            <div style="color:#94a3b8;">
+              <span style="color:#64748b;">1</span> namespace AstrixApp {<br>
+              <span style="color:#64748b;">2</span> &nbsp;&nbsp;public class OrderService {<br>
+              <span style="color:#64748b;">3</span> &nbsp;&nbsp;&nbsp;&nbsp;public string ProcessOrder(int orderId) {<br>
+              <span style="color:#64748b;">4</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var data = new { Id = orderId, Status = "Completed" };<br>
+              <span style="color:#64748b;">5</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string json = <span class="diff-err-line">JsonSerializer</span>.Serialize(data);<br>
+              <span style="color:#64748b;">6</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="diff-err-line">logMessage</span>);<br>
+              <span style="color:#64748b;">7</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return json; } }
+            </div>
+            <div style="background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); border-radius:4px; padding:3px 6px; margin-top:4px; font-size:9px; color:#fda4af;">
+              &#10006; <strong>Astrix Sentry Yakaladı:</strong> CS0246 'JsonSerializer' eksik using &bull; CS0103 'logMessage' tanımsız. Diske yazılmadan engellendi!
+            </div>
+          </div>
+
+          <!-- Pass 2: Healed via Astrix Feedback -->
+          <div class="diff-block" style="border-color:rgba(16,185,129,0.3); background:#060d13;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="color:#86efac; font-weight:700;">[Pass 2: Astrix Geri Beslemesiyle Kendi Kendini Düzeltti]</span>
+              <span style="color:#10b981; font-weight:700; font-size:9px;">0 Hata &bull; Doğrulandı (1.9ms)</span>
+            </div>
+            <div style="color:#cbd5e1;">
+              <span style="color:#64748b;">1</span> using System;<br>
+              <span style="color:#64748b;">2</span> <span class="diff-fix-line">using System.Text.Json;</span> <span style="color:#10b981;">// &#8592; Geri beslemeyle otomatik eklendi</span><br>
+              <span style="color:#64748b;">3</span> namespace AstrixApp { public class OrderService {<br>
+              <span style="color:#64748b;">4</span> &nbsp;&nbsp;public string ProcessOrder(int orderId) {<br>
+              <span style="color:#64748b;">5</span> &nbsp;&nbsp;&nbsp;&nbsp;var data = new { Id = orderId, Status = "Completed" };<br>
+              <span style="color:#64748b;">6</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="diff-fix-line">string logMessage = $"Order #{orderId}";</span><br>
+              <span style="color:#64748b;">7</span> &nbsp;&nbsp;&nbsp;&nbsp;string json = JsonSerializer.Serialize(data);<br>
+              <span style="color:#64748b;">8</span> &nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(logMessage); return json; } } }
+            </div>
+            <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:4px; padding:3px 6px; margin-top:4px; font-size:9px; color:#86efac;">
+              &#10004; <strong>Doğrulanmış Çözüm:</strong> 2 geçişli geri besleme döngüsüyle çözüldü (birim test). 1.9ms'de temiz doğrulandı (LLM çıkarımı hariç) &#8594; Güvenli disk yazımı!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>BEKÇİ MİMARİSİ</span>
+      <span>DERLEME VE ŞEMA HATALARINI ÇALIŞMA ALANINA YAZILMADAN ÖNCE ENGELLER</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 4: 4 KATMANLI BELLEK İÇİ HAT
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">DERİN TEKNOLOJİ HATTI</span>
+      </div>
+      <div class="slide-num">04 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">4 Katmanlı Bellek İçi Doğrulama Motoru</h2>
+      <p class="slide-subtitle">İstatistiki üretken modeller ile katı programlama derleyicilerini birleştiren çok aşamalı mimari.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-cyan); font-size:11px; font-weight:800;">KATMAN 1 &bull; ÜRETİCİ</div>
+            <div class="card-title" style="font-size:13px;">Modelden Bağımsız (LLM-Agnostic) Arayüz</div>
+            <div class="card-desc">Katı yapılandırılmış JSON şemalarını zorunlu kılar. Yerel çalışma ortamlarına (Ollama / planlanan Triton) veya bulut uç noktalarına (Claude, OpenAI, DeepSeek) bağlanır.</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Girdi: Çok Dosyalı Bağlam
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-purple); font-size:11px; font-weight:800;">KATMAN 2 &bull; DERLEYİCİ</div>
+            <div class="card-title" style="font-size:13px;">Yerel AST Bekçileri (Gatekeepers)</div>
+            <div class="card-desc">Bellek içi sembol ve tip analizcileri:<br>&bull; C# Roslyn sözdizim ağacı &amp; kapsamı<br>&bull; Python `ast` sözdizim çözücü<br>&bull; MS SQL `sp_describe` şema kilidi<br>&bull; TypeScript AST (Go &amp; Rust sözdizimi deneysel)</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Gecikme: &lt;15ms ek yük (sıcak/önbellekli)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-rose); font-size:11px; font-weight:800;">KATMAN 2.5 &bull; GÜVENLİK</div>
+            <div class="card-title" style="font-size:13px;">Güvenlik &amp; Sır Sentry'si</div>
+            <div class="card-desc">Kod içine gömülü API sırlarını (OpenAI, AWS, JWT) ve tehlikeli dinamik vektörleri (`eval()`, `exec()`, `pickle.loads()` ve parametresiz SQL eklemeleri) engeller.</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Kapsam: Sırlar, eval/exec, pickle, SQL injection kalıpları
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-emerald); font-size:11px; font-weight:800;">KATMAN 3 &bull; SANDBOX</div>
+            <div class="card-title" style="font-size:13px;">Dinamik Sandbox Çalıştırıcısı</div>
+            <div class="card-desc">İzole 3.0 saniyelik çalıştırma sandbox'ı. Çalışma zamanı sıfıra bölme, çökme hataları ve sonsuz döngüleri yakalar. Duman testlerini otomatik üretir ve yeşil çıkış kodlarını doğrular.</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Çalıştırma: Alt İşlem (Subprocess) İzolasyonu
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>TEKNİK BORU HATTI</span>
+      <span>BELLEK İÇİ DERLEYİCİ VE GÜVENLİK BEKÇİLERİ</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 5: CANLI CLI ÜRÜN KANITI (VS CODE TERMİNALİ)
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-emerald); border-color: rgba(16,185,129,0.3);">CANLI ÜRÜN KANITI</span>
+      </div>
+      <div class="slide-num">05 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Canlı Ürün Çalıştırması: VS Code İçinde Astrix CLI</h2>
+      <p class="slide-subtitle">Çalışma alanı kaynak kodlarını tarayan gerçek çalışma zamanı yürütme izi (40 dosya genelinde 106ms &ndash; 182ms ölçüm aralığı).</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <!-- Live Terminal Output Console (Crisp Vector Render) -->
+        <div style="background: #050811; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+          <!-- Terminal Title Bar -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; display: inline-block;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+              <span style="margin-left: 6px; color: #cbd5e1; font-weight: 600;">VS Code &bull; PowerShell (Yerel CPU Çalıştırması)</span>
+            </div>
+            <span style="color: #10b981; font-weight: 700; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); padding: 2px 7px; border-radius: 4px;">&#10004; 40/40 TEMİZ &bull; 141.1ms</span>
+          </div>
+
+          <!-- Terminal Content Body -->
+          <div style="flex: 1; padding: 10px 14px; background: #03060c; font-family: 'JetBrains Mono', monospace; font-size: 9.3px; line-height: 1.44; color: #cbd5e1; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <!-- Command Prompt Line -->
+              <div style="margin-bottom: 5px;">
+                <span style="color: #64748b;"><span style="color:#10b981;">PS</span> C:\Users\emret\...\Astrix AI&gt;</span> <span style="color: #f8fafc; font-weight: 700;">astrix check .</span>
+              </div>
+              
+              <!-- Banner -->
+              <div style="color: #00e5ff; font-weight: 800; font-size: 10.2px; display: flex; align-items: center; gap: 5px;">
+                <span>&#9889;</span><span>ASTRIX YEREL ÖNCELİKLİ DERLEYİCİ DENETLEYİCİSİ v1.0</span>
+              </div>
+              <div style="color: rgba(255,255,255,0.12); margin: 2px 0;">====================================================================</div>
+              <div style="color: #94a3b8; font-size: 8.8px; margin-bottom: 3px; display: flex; justify-content: space-between;">
+                <span><strong style="color: #38bdf8;">[*] Hedef:</strong> .\Astrix AI (40 dosya sırada)</span>
+                <span><strong style="color: #10b981;">[*] Motor:</strong> Yerel CPU (0 Sunucu Çıkışı)</span>
+              </div>
+              <div style="color: rgba(255,255,255,0.12); margin-bottom: 6px;">====================================================================</div>
+
+              <!-- Stream of Verified Files -->
+              <div style="display: flex; flex-direction: column; gap: 2.2px; font-size: 9px;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">benchmark.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(4.1ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">server.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(3.3ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/agent/generator.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.6ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/csharp_engine.py</span> <span style="color: #10b981; font-size: 8px; font-weight:600;">(CSHARP)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(3.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/security_sentry.py</span> <span style="color: #f43f5e; font-size: 8px; font-weight:600;">(SENTRY)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/sql_engine.py</span> <span style="color: #f59e0b; font-size: 8px; font-weight:600;">(SQL)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(2.4ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/typescript_engine.py</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TS)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.9ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/go_engine.py</span> <span style="color: #38bdf8; font-size: 8px; font-weight:600;">(GO)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.4ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/rust_engine.py</span> <span style="color: #fb923c; font-size: 8px; font-weight:600;">(RUST)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.2ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/sandbox_runner.py</span> <span style="color: #10b981; font-size: 8px; font-weight:600;">(SANDBOX)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(2.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/core/correction_loop.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.7ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">nuxt-app/nuxt.config.ts</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TYPESCRIPT)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(0.3ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">vscode-extension/extension.js</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TYPESCRIPT)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Temiz Doğrulandı</span> <span style="color: #38bdf8;">(1.4ms)</span></span>
+                </div>
+                <div style="color: #64748b; font-size: 8.5px; padding-left: 20px; font-style: italic; margin-top: 1px;">
+                  ... + 27 ek çalışma alanı kaynak dosyası temiz doğrulandı
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal Execution Summary -->
+            <div style="margin-top: 6px;">
+              <div style="color: rgba(255,255,255,0.12); margin-bottom: 4px;">====================================================================</div>
+              <div style="background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 5px; padding: 4px 8px; color: #86efac; font-weight: 700; font-size: 9.5px; display: flex; justify-content: space-between; align-items: center;">
+                <span><span style="color: #10b981;">&#10004; ASTRIX KONTROLÜ GEÇTİ:</span> Tüm 40 dosya temiz doğrulandı</span>
+                <span style="color: #10b981; font-size: 9px; font-weight: 800;">(141.1ms toplam)</span>
+              </div>
+              <div style="color: #64748b; margin-top: 4px; font-size: 9px;">
+                <span style="color:#10b981;">PS</span> C:\Users\emret\...\Astrix AI&gt; <span style="display: inline-block; width: 6px; height: 11px; background: #00e5ff; vertical-align: middle;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Key Engineering Takeaways -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="card" style="flex:1; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.025);">
+            <div class="card-title" style="color:var(--accent-emerald); font-size:13px;">Canlı Çalışma Zamanı Kanıtı &bull; Mockup Değil</div>
+            <div class="card-desc">
+              Geliştiricinin aktif VS Code terminalinde doğrudan yürütülen ve depo kaynak dosyaları genelinde <strong>106ms &ndash; 182ms</strong> içinde temiz derleme geçişlerini doğrulayan canlı CLI çalıştırmasını (<code>astrix check .</code>) gösterir (Ana makinede ampirik olarak ölçülmüştür: <strong>AMD Ryzen 5 PRO 4650G, NVIDIA GTX 1660 Super 6GB, 16GB RAM, Windows 11</strong>; 40 kaynak dosya temiz doğrulandı).
+            </div>
+          </div>
+          <div class="card" style="flex:1; border-color:rgba(118,185,0,0.3);">
+            <div class="card-title" style="color:var(--accent-nvidia); font-size:13px;">Sıfır Ağ Gecikmesi & Yerel Hava Boşluğu (Air-Gap)</div>
+            <div class="card-desc">
+              Sıfır bulut gidiş-dönüşü ile tamamen yerel CPU/GPU üzerinde çalışır. AST ağaç kapsamlarını doğrular, kod enjeksiyon vektörlerini ve sır sızıntılarını yakalar ve temiz CI/CD çıkış kodları sağlar.
+            </div>
+          </div>
+          <div class="card" style="flex:1; border-color:rgba(0,229,255,0.25);">
+            <div class="card-title" style="color:var(--accent-cyan); font-size:13px;">Otomatik Git Pre-Commit Kancası</div>
+            <div class="card-desc">
+              Git deposu kancalarıyla (<code>.git/hooks/pre-commit</code>) entegredir. Derlenmeyen sözdizimlerini, bozuk yabancı anahtarları ve sızan API sırlarını git commit'inden önce otomatik olarak engeller.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>CANLI ÜRÜN ÇALIŞTIRMASI</span>
+      <span>GERÇEK ÇALIŞMA ZAMANI KANITI &bull; VS CODE TERMİNALİ &bull; 106ms &ndash; 182ms ARALIĞI (40 DOSYA)</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 6: AMPİRİK BENCHMARK & KANIT
+       ========================================================================= -->
+  <!-- =========================================================================
+       SLAYT 6: AMPİRİK BENCHMARK & SİSTEM TELEMETRİSİ
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-emerald); border-color: rgba(16,185,129,0.3);">AMPİRİK TELEMETRİ</span>
+      </div>
+      <div class="slide-num">06 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Ampirik Benchmark: 4 Temel Kalkan Telemetrisi</h2>
+      <p class="slide-subtitle">Doğrudan ana iş istasyonu üzerinde ölçülen donanım tabanlı telemetri (AMD Ryzen 5 PRO 4650G, NVIDIA GTX 1660 Super 6GB, 16GB RAM, Windows 11).</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <div class="card" style="padding: 10px 14px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px;">
+          <div class="card-title" style="font-size: 13px; color: #fff; margin-bottom: 2px;">Ampirik Doğrulama Matrisi (Gerçek Donanım Koşuları)</div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Telemetri Temeli</th>
+                <th>Ölçülen Sonuç</th>
+                <th>Mühendislik Anlamı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Bellek İçi AST Gecikmesi</strong><br><span style="font-size:9.5px; color:#64748b;">Python: 0.19ms &bull; C#: 0.21ms &bull; TS: 0.11ms &bull; SQL: 2.43ms</span></td>
+                <td style="color:#00e5ff; font-weight:700; font-family:'JetBrains Mono',monospace;">&lt;2.5ms / pass</td>
+                <td class="badge-pass">Sıfır ağ gidiş-dönüşü; milisaniyenin altında bellek içi ayrıştırma</td>
+              </tr>
+              <tr>
+                <td><strong>2. Hata &amp; Sentry Engelleme</strong><br><span style="font-size:9.5px; color:#64748b;">Özel Regresyon Paketi (Sözdizim, CS0246/1002, Sırlar, eval, SQLi)</span></td>
+                <td style="color:#10b981; font-weight:700; font-family:'JetBrains Mono',monospace;">10/10 Engellendi</td>
+                <td class="badge-pass">10 özel enjeksiyon vakasının tamamı diske yazılmadan önce engellendi</td>
+              </tr>
+              <tr>
+                <td><strong>3. Kapalı Devre Doğrulama Ek Yükü</strong><br><span style="font-size:9.5px; color:#64748b;">Onarım döngüsü başına doğrulama süresi (LLM çıkarımı hariç)</span></td>
+                <td style="color:#00e5ff; font-weight:700; font-family:'JetBrains Mono',monospace;">1.6ms &ndash; 3.0ms</td>
+                <td class="badge-pass">Yeniden istem göndermeden önce 3 milisaniyenin altında derleyici yanıt süresi</td>
+              </tr>
+              <tr>
+                <td><strong>4. Pre-Commit CI Çalışma Alanı Taraması</strong><br><span style="font-size:9.5px; color:#64748b;">40 üretim proje dosyasının tamamının taranması</span></td>
+                <td style="color:#10b981; font-weight:700; font-family:'JetBrains Mono',monospace;">106ms &ndash; 182ms</td>
+                <td class="badge-pass">Dosya başına ort. ~2.6ms &ndash; 4.5ms; sıfır sunucu maliyeti, CPU/GPU'da çalışır</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top: 6px; font-size: 9.5px; color: #64748b; font-family:'JetBrains Mono',monospace;">
+            Doğrulama Düzeneği: <code>python benchmark.py</code> (talep üzerine paylaşılabilir) &bull; Ana makinede &lt;2.0s içinde çalışır
+          </div>
+        </div>
+
+        <div class="card" style="background: rgba(16,185,129,0.03); border-color: rgba(16,185,129,0.25); padding: 10px 13px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px;">
+          <div>
+            <div class="card-title" style="color: var(--accent-emerald); font-size: 13px;">Mühendislik İcrası &amp; Donanım Egemenliği</div>
+            <div class="card-desc" style="display:flex; flex-direction:column; gap:4px; margin-top:3px; font-size:10.8px;">
+              <div>&bull; <strong style="color:#fff;">40 Üretim Kaynak Dosyası:</strong> Çekirdek derleyici motorları (Python, C#, TS, SQL), CLI &amp; LSP.</div>
+              <div>&bull; <strong style="color:#fff;">20/20 Başarılı Birim Test:</strong> 2.3s içinde test paketlerinin tamamından geçiş (<code>python -m unittest</code>).</div>
+              <div>&bull; <strong style="color:#fff;">Uç Noktadan Buluta Ölçeklenebilirlik:</strong> GTX 1660 Super'de ölçüldü; A100/H100'e ölçeklenecek şekilde tasarlandı.</div>
+              <div>&bull; <strong style="color:#fff;">Hava Boşluklu Dağıtım:</strong> Yerel modda sıfır telemetri çıkışı, tam kod gizliliği.</div>
+            </div>
+          </div>
+
+          <!-- Visual Horizontal Bar Chart -->
+          <div class="bar-chart" style="margin: 4px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2px;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; color:#fff;">Sıcak Bellek İçi AST Gecikmesi</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--accent-cyan);">&lt;2.5ms (Sıcak)</span>
+            </div>
+            
+            <!-- TypeScript: 0.11ms -->
+            <div class="bar-item">
+              <span style="color:#00e5ff; font-weight:600;">TypeScript</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 5%; background: linear-gradient(90deg, #00e5ff, #38bdf8); box-shadow: 0 0 6px rgba(0,229,255,0.4);"></div>
+              </div>
+              <span style="color:#00e5ff; font-weight:700; text-align:right;">0.11 ms</span>
+            </div>
+
+            <!-- Python: 0.19ms -->
+            <div class="bar-item">
+              <span style="color:#a855f7; font-weight:600;">Python AST</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 8%; background: linear-gradient(90deg, #a855f7, #c084fc); box-shadow: 0 0 6px rgba(168,85,247,0.4);"></div>
+              </div>
+              <span style="color:#a855f7; font-weight:700; text-align:right;">0.19 ms</span>
+            </div>
+
+            <!-- C#: 0.21ms -->
+            <div class="bar-item">
+              <span style="color:#10b981; font-weight:600;">C# Roslyn</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 9%; background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);"></div>
+              </div>
+              <span style="color:#10b981; font-weight:700; text-align:right;">0.21 ms</span>
+            </div>
+
+            <!-- SQL: 2.43ms -->
+            <div class="bar-item">
+              <span style="color:#f59e0b; font-weight:600;">MS SQL Lock</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 97%; background: linear-gradient(90deg, #f59e0b, #fbbf24); box-shadow: 0 0 6px rgba(245,158,11,0.4);"></div>
+              </div>
+              <span style="color:#f59e0b; font-weight:700; text-align:right;">2.43 ms</span>
+            </div>
+
+            <div style="font-family:'JetBrains Mono',monospace; font-size:8.8px; color:#64748b; text-align:right; margin-top:1px;">
+              ms, sıcak, GTX 1660 iş istasyonu
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.3); padding: 5px 8px; border-radius: 5px; font-family:'JetBrains Mono',monospace; font-size:8.8px; color:#94a3b8; line-height:1.35;">
+            *Ana makinede ölçülmüştür: AMD Ryzen 5 PRO 4650G (6C/12T), NVIDIA GTX 1660 Super (6GB), 16GB RAM, Win 11. Test düzeneği talep üzerine paylaşılabilir.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>EMPIRICAL TELEMETRY</span>
+      <span>TEKRARLANABİLİR AMPİRİK TEST DÜZENEĞİ (TALEP ÜZERİNE MEVCUTTUR)</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 7: REKABET MATRİSİ
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">REKABET AVANTAJI</span>
+      </div>
+      <div class="slide-num">07 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Rekabet Ortamı: Astrix'in Kazandığı Alanlar</h2>
+      <p class="slide-subtitle">Geleneksel linter araçları hataları çok geç bildirir; konuşma tabanlı güvenlik kalkanları ise derin derleyici AST sözdizim ağaçlarını tamamen göz ardı eder.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="card" style="padding: 10px 14px;">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Yetenek / Kapsam</th>
+              <th>Copilot / Cursor</th>
+              <th>SonarQube / Semgrep</th>
+              <th>NVIDIA NeMo Guardrails</th>
+              <th style="color: var(--accent-cyan);">Astrix AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bellek İçi Kendi Kendini Onarma (LLM hariç)</strong></td>
+              <td class="badge-fail">Tekrar deneme başına ağ gecikmesi; yazma öncesi derleyici kalkanı yok</td>
+              <td class="badge-fail">Yok (Yalnızca statik analiz raporlaması)</td>
+              <td class="badge-fail">Metin diyaloğu üzerinden yeniden istemleme</td>
+              <td class="badge-pass">Bellek içi kapalı devre (&lt;3ms doğrulama, LLM hariç)</td>
+            </tr>
+            <tr>
+              <td><strong>Yerel Roslyn &amp; Python AST</strong></td>
+              <td class="badge-fail">Yazma sonrası editör uyarısı; yazma öncesi derleme kalkanı yok</td>
+              <td class="badge-pass">Statik kural denetleyicisi</td>
+              <td class="badge-fail">NLP / Diyalog odaklı</td>
+              <td class="badge-pass">Katı AST &amp; Tip Motoru</td>
+            </tr>
+            <tr>
+              <td><strong>Canlı SQL Şema Kilidi</strong></td>
+              <td class="badge-fail">Şema doğrulaması yok</td>
+              <td class="badge-fail">Yalnızca sözdizim</td>
+              <td class="badge-fail">Şema bağlama yok</td>
+              <td class="badge-pass">sp_describe Şema Kilidi</td>
+            </tr>
+            <tr>
+              <td><strong>Çalışma Zamanı Sandbox İzolasyonu</strong></td>
+              <td class="badge-fail">İstemci tarafında manuel çalıştırma</td>
+              <td class="badge-fail">Çalıştırma yok</td>
+              <td class="badge-fail">Çalıştırma yok</td>
+              <td class="badge-pass">3.0s İzole Çalıştırıcı</td>
+            </tr>
+            <tr>
+              <td><strong>Hava Boşluklu (Air-Gapped) Kurulum</strong></td>
+              <td class="badge-fail">Bulut senkronizasyonu zorunlu</td>
+              <td class="badge-pass">Şirket İçi (On-Prem) Sunucu</td>
+              <td class="badge-pass">Yerel NeMo Yığını</td>
+              <td class="badge-pass">Yerel Öncelikli (Çevrimdışı)</td>
+            </tr>
+            <tr>
+              <td><strong>Entegrasyon Noktası</strong></td>
+              <td>IDE Önyüzü</td>
+              <td>Commit Sonrası CI/CD Hattı</td>
+              <td>LLM Diyalog Kapısı</td>
+              <td style="color:#00e5ff; font-weight:700;">Satır İçi Üretim Müdahalesi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>REKABETSEL KONUMLANDIRMA</span>
+      <span>DERLEYİCİ ENTEGRASYONU İLE METİN KALKANLARI KARŞILAŞTIRMASI</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 8: NVIDIA YIĞINI UYUMU
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-nvidia); border-color: rgba(118,185,0,0.3);">NVIDIA MİMARİSİ</span>
+      </div>
+      <div class="slide-num">08 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Somut NVIDIA Yığını Entegrasyon Mimarisi</h2>
+      <p class="slide-subtitle">Astrix, NVIDIA Triton Inference Server ve TensorRT-LLM konteyner hatlarının hemen önünde konumlanacak şekilde tasarlanmıştır.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="arch-container" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <!-- Tier 1: Client Ingress -->
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:#94a3b8;">
+            İSTEMCİ VE ÇALIŞMA ALANI KATMANI:
+          </div>
+          <div style="display:flex; gap:10px;">
+            <span class="badge" style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.25); color:#00e5ff; padding:4px 10px; font-size:10.5px;">VS Code &amp; Cursor (Evrensel LSP)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; padding:4px 10px; font-size:10.5px;">Astrix CLI (astrix check .)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; padding:4px 10px; font-size:10.5px;">Git Pre-Commit Kancası</span>
+            <span class="badge" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); color:#38bdf8; padding:4px 10px; font-size:10.5px;">GitHub PR Actions Botu</span>
+          </div>
+        </div>
+
+        <!-- Connector Arrow 1 -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; color:#00e5ff; font-family:'JetBrains Mono',monospace; font-size:10px;">
+          <span style="font-size:13px; font-weight:900;">&darr;</span>
+          <span style="color:#94a3b8;">Satır İçi Ham Çıkarım Akışı Müdahalesi (Bellek İçi Tampon)</span>
+          <span style="font-size:13px; font-weight:900;">&uarr;</span>
+        </div>
+
+        <!-- Tier 2: Astrix Core Sentry & Sidecars -->
+        <div style="background:#070b14; border:1px solid rgba(0,229,255,0.35); border-radius:8px; padding:12px 16px; flex:1.1; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:800; color:var(--accent-cyan); display:flex; align-items:center; gap:6px;">
+              <span>&#9889;</span> ASTRIX SATIR İÇİ DERLEYİCİ SENTRY &amp; DETERMINİZM MOTORU
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#10b981; font-weight:700;">Bellek İçi Gecikme: &lt;2.5ms / geçiş</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.2fr 0.9fr 0.9fr; gap:10px; flex:1;">
+            <!-- Core Gate -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:#00e5ff; font-weight:700; font-size:11px;">Katman 2: Çok Dilli AST Ayrıştırıcıları</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; C# Roslyn sözdizim ağacı &amp; kapsam analizcisi (0.21ms)<br>
+                &bull; Python yerel <code>ast</code> çözücü (0.19ms)<br>
+                &bull; TypeScript AST &amp; deneysel Go/Rust sözdizimi
+              </div>
+            </div>
+
+            <!-- Sidecar 1: SQL Schema Lock -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:var(--accent-purple); font-weight:700; font-size:11px;">Sidecar: MS SQL Şema Kilidi</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; Şema duyarlı ayrıştırıcı &amp; sp_describe doğrulaması<br>
+                &bull; Kolon şemalarını ve yabancı anahtarları doğrular<br>
+                &bull; SQL injection kalıplarını ve sözdizim hatalarını yakalar
+              </div>
+            </div>
+
+            <!-- Sidecar 2: Dynamic Sandbox -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:var(--accent-emerald); font-weight:700; font-size:11px;">Sidecar: 3.0s İzole Sandbox</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; Duman testlerini otomatik üretir<br>
+                &bull; Sıfıra bölme, çökme ve kilitlenmeleri yakalar<br>
+                &bull; Diske yazmadan önce yeşil çıkış kodunu doğrular
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector Arrow 2 -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; color:#76b900; font-family:'JetBrains Mono',monospace; font-size:10px;">
+          <span style="font-size:13px; font-weight:900;">&darr;</span>
+          <span style="color:#94a3b8;">Çok Turlu Üretim &amp; Kendi Kendini Düzeltme Geri Beslemesi (gRPC / HTTP Akışı)</span>
+          <span style="font-size:13px; font-weight:900;">&uarr;</span>
+        </div>
+
+        <!-- Tier 3: Inference Engines (Live Prototype vs Planned NVIDIA Stack) -->
+        <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:12px; flex:1.2;">
+          <!-- Left: Live Workstation Prototype -->
+          <div style="background:rgba(0,229,255,0.02); border:1px solid rgba(0,229,255,0.35); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-cyan">[&#10004; CANLI PROTOTİP ÇALIŞMA ORTAMI]</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b;">İş İstasyonu Uç Noktası</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#fff; margin-bottom:4px;">Yerel İş İstasyonu CUDA / CPU Çalışma Zamanı</div>
+              <div style="font-size:10.5px; color:#94a3b8; line-height:1.45;">
+                &bull; <strong>Motor:</strong> Ollama / Yerel CPU-CUDA Çıkarım Motoru.<br>
+                &bull; <strong>Değerlendirilen Modeller:</strong> Qwen2.5-Coder-7B, Llama-3.1-8B (Yerel Ollama).<br>
+                &bull; <strong>Ana Donanım:</strong> AMD Ryzen 5 PRO 4650G, GeForce GTX 1660 Super (6GB).<br>
+                &bull; <strong>Veri Gizliliği:</strong> Yerel modda sıfır dış ağ çıkışı.
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.35); border-radius:4px; padding:5px 8px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#67e8f9; margin-top:6px;">
+              Durum: 20 birim test ve 40 repo dosyası genelinde çalışırlığı doğrulandı
+            </div>
+          </div>
+
+          <!-- Right: Planned NVIDIA Inception Stack -->
+          <div style="background:rgba(118,185,0,0.02); border:2px dashed rgba(118,185,0,0.55); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-nvidia">[PLANLANAN ENTEGRASYON &bull; HEDEF Q1 2027]</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#76b900; font-weight:700;">NVIDIA Inception Hedefi</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#fff; margin-bottom:4px;">NVIDIA Triton &amp; TensorRT-LLM Boru Hattı</div>
+              <div style="font-size:10.5px; color:#94a3b8; line-height:1.45;">
+                &bull; <strong>Triton Inference Server:</strong> Dinamik toplu işleme (dynamic batching) ile düşük gecikmeli gRPC akışı.<br>
+                &bull; <strong>TensorRT-LLM &amp; NIM:</strong> Optimize edilmiş Qwen2.5-Coder ve Llama-3.1 konteynerleri.<br>
+                &bull; <strong>Hedef Verimlilik:</strong> &gt;85 token/sn (RTX 4090) / &gt;300 t/s (DGX H100 kümeleri).<br>
+                &bull; <strong>Çok Turlu Hızlandırma:</strong> Hızlandırılmış geri besleme onarım döngüsü (&lt;1.0s hedefi).
+              </div>
+            </div>
+            <div style="background:rgba(118,185,0,0.08); border-radius:4px; padding:5px 8px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#bbf7d0; margin-top:6px;">
+              Yol Haritası: NVIDIA Inception bilgi işlem kaynakları aracılığıyla Q1 2027 entegrasyon hedefi
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>NVIDIA INCEPTION ODAĞI</span>
+      <span>TRITON &bull; TENSORRT-LLM &bull; NIM UYUMLULUĞU</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 9: ÜRÜN EKOSİSTEMİ
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">ARAÇ SETİ</span>
+      </div>
+      <div class="slide-num">09 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Geliştirici Araçları & Platform Ekosistemi</h2>
+      <p class="slide-subtitle">Yerel terminallerde, modern IDE'lerde ve otomatik kurumsal CI/CD boru hatlarında dağıtılabilir.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <!-- Visual VS Code / Cursor IDE Mockup -->
+        <div class="ide-window" style="border-color:rgba(0,229,255,0.3); display:flex; flex-direction:column; justify-content:flex-start;">
+          <div class="ide-titlebar">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#f43f5e; display:inline-block;"></span>
+              <span style="width:8px; height:8px; border-radius:50%; background:#eab308; display:inline-block;"></span>
+              <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+              <span style="margin-left:6px; color:#cbd5e1; font-weight:600;">VS Code &bull; OrderService.cs</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="badge" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#94a3b8; font-size:8.5px;">Görsel Çizim &bull; Arayüz Mockup'ı</span>
+              <span style="color:#00e5ff; font-weight:700; font-size:9px;">[● ASTRIX LSP AKTİF]</span>
+            </div>
+          </div>
+
+          <!-- Breadcrumb -->
+          <div style="padding:3px 10px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.05); font-size:9px; color:#64748b;">
+            AstrixApp &gt; Services &gt; OrderService.cs &gt; ProcessOrder(int orderId)
+          </div>
+
+          <!-- Editor Code Area (Full 18-Line Code Display) -->
+          <div class="ide-code-area" style="padding:6px 10px; line-height:1.38; font-size:9.5px; flex:1;">
+            <div><span style="color:#64748b; margin-right:8px;">1</span><span style="color:#c084fc;">using</span> System;</div>
+            <div><span style="color:#64748b; margin-right:8px;">2</span><span style="color:#64748b;">// Eksik yönerge: using System.Text.Json;</span></div>
+            <div><span style="color:#64748b; margin-right:8px;">3</span><span style="color:#38bdf8;">namespace</span> AstrixApp.Services {</div>
+            <div><span style="color:#64748b; margin-right:8px;">4</span>&nbsp;&nbsp;<span style="color:#38bdf8;">public class</span> <span style="color:#34d399;">OrderService</span> {</div>
+            <div><span style="color:#64748b; margin-right:8px;">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">private readonly</span> IOrderRepository _repo;</div>
+            <div><span style="color:#64748b; margin-right:8px;">6</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">public</span> <span style="color:#60a5fa;">OrderService</span>(IOrderRepository repo) { _repo = repo; }</div>
+            <div><span style="color:#64748b; margin-right:8px;">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">public string</span> <span style="color:#60a5fa;">ProcessOrder</span>(<span style="color:#38bdf8;">int</span> orderId) {</div>
+            <div><span style="color:#64748b; margin-right:8px;">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">var</span> data = <span style="color:#c084fc;">new</span> { Id = orderId, Status = <span style="color:#fcd34d;">"Completed"</span> };</div>
+            <div><span style="color:#64748b; margin-right:8px;">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">string</span> logMessage = <span style="color:#fcd34d;">$"Processing order #{orderId}"</span>;</div>
+            <div><span style="color:#64748b; margin-right:6px;">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">string</span> json = <span style="text-decoration: underline wavy #f43f5e; text-underline-offset: 3px; font-weight:700; color:#fff;">JsonSerializer</span>.Serialize(data);</div>
+            
+            <!-- Hover Diagnostic Tooltip -->
+            <div class="ide-tooltip" style="margin-left:22px; margin-top:3px; margin-bottom:3px;">
+              <div style="font-weight:700; color:#fda4af; display:flex; align-items:center; gap:4px; font-size:9.2px;">
+                <span>&#10006;</span> CS0246: 'JsonSerializer' tür veya ad alanı adı bulunamadı
+              </div>
+              <div style="color:#94a3b8; font-size:8.5px; margin-top:2px;">
+                (bir using yönergesini mi unuttunuz?) &bull; <strong>Astrix LSP [Roslyn Sözdizim Analizcisi]</strong>
+              </div>
+              <div style="color:#38bdf8; font-size:8.5px; margin-top:2px; display:flex; align-items:center; gap:4px;">
+                <span>&#128161;</span> Hızlı Onarım: 'using System.Text.Json;' ekleyin
+              </div>
+            </div>
+
+            <div><span style="color:#64748b; margin-right:6px;">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(logMessage);</div>
+            <div><span style="color:#64748b; margin-right:6px;">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_repo.UpdateStatus(orderId, <span style="color:#fcd34d;">"Verified"</span>);</div>
+            <div><span style="color:#64748b; margin-right:6px;">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#c084fc;">return</span> json;</div>
+            <div><span style="color:#64748b; margin-right:6px;">14</span>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+            <div><span style="color:#64748b; margin-right:6px;">15</span>&nbsp;&nbsp;}</div>
+            <div><span style="color:#64748b; margin-right:6px;">16</span>}</div>
+          </div>
+
+          <!-- Status Bar -->
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 10px; background:#04060a; border-top:1px solid rgba(255,255,255,0.06); font-size:8.8px; color:#64748b;">
+            <div style="display:flex; gap:10px;">
+              <span style="color:#fda4af; font-weight:700;">&#9888; 1 Hata (CS0246)</span>
+              <span>Ln 10, Col 21</span>
+              <span>UTF-8</span>
+              <span>C#</span>
+            </div>
+            <span style="color:#00e5ff;">Astrix Evrensel LSP &bull; Yerel Motor</span>
+          </div>
+        </div>
+
+        <!-- Ecosystem Tool Suite (4 Snug Cards) -->
+        <div style="display:flex; flex-direction:column; gap:8px; justify-content:space-between;">
+          <div class="card" style="padding:9px 12px; border-color:rgba(0,229,255,0.25); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-cyan); font-size:12.5px;">Astrix CLI (astrix check .)</div>
+              <span class="badge badge-cyan">CLI Kalkanı</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Yerel CPU'da çalışan sıfır sunucu maliyetli denetleyici. Git pre-commit kancası; derlenemeyen sözdizimlerini, bozuk şemaları veya sızan sırları içeren commit'leri otomatik olarak reddeder (106ms &ndash; 182ms tarama aralığı).
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(168,85,247,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-purple); font-size:12.5px;">Evrensel LSP Sunucusu (astrix lsp)</div>
+              <span class="badge badge-purple">IDE Yerel</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Harici bulut denetleyicilerine ihtiyaç duymadan <strong>Cursor, Windsurf ve VS Code</strong> içinde gerçek zamanlı kırmızı alt çizgileri ve teşhis ipuçlarını çalıştıran standart Language Server Protocol motoru.
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(16,185,129,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-emerald); font-size:12.5px;">Otomatik Test Sentezleyicisi</div>
+              <span class="badge badge-emerald">Sandbox Sentry</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Yapay zeka kodu için uç durum duman testlerini otomatik üretir ve çalışma zamanı sıfıra bölme, çökme ve sonsuz döngüleri yakalamak için izole 3.0 saniyelik bir alt işlem sandbox'ında çalıştırır.
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(56,189,248,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:#38bdf8; font-size:12.5px;">GitHub PR Actions Botu (astrix pr-bot)</div>
+              <span class="badge" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); color:#38bdf8;">CI/CD Botu</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Otomatik GitHub Actions inceleme botu. Gelen PR farklarını (diff) inceler, derleyici analizini yürütür ve doğrudan pull request üzerinde yönetici özet raporları yayınlar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>GELİŞTİRİCİ EKOSİSTEMİ</span>
+      <span>SORUNSUZ İŞ AKIŞI ENTEGRASYONU</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 10: İŞ MODELİ & PAZARA GİRİŞ
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">İŞ MODELİ</span>
+      </div>
+      <div class="slide-num">10 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Açık Çekirdekli Büyüme & Kurumsal Pilotlar</h2>
+      <p class="slide-subtitle">Tabandan geliştirici benimsemesiyle beslenen yüksek marjlı şirket içi (On-Premises) pilot sözleşmeleri.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:#94a3b8; font-size:10px; font-weight:700;">TOPLULUK KATMANI</div>
+            <div class="card-title" style="color: var(--accent-cyan); font-size:14px;">Açık Kaynak Çekirdek ($0)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; Ücretsiz CLI &amp; Çekirdek AST Derleyicileri.<br>
+              &bull; VS Code &amp; Cursor LSP entegrasyonu.<br>
+              &bull; Dünya çapında geliştirici benimsemesini ve GitHub yıldız döngüsünü tetikler.
+            </div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #94a3b8;">
+            Hedef: Organik tabandan geliştirici keşfi
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(0,229,255,0.25);">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-cyan); font-size:10px; font-weight:700;">TAKIM SAAS KATMANI</div>
+            <div class="card-title" style="color: #00e5ff; font-size:14px;">Takım SaaS ($25 / geliştirici / ay)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; Paylaşılan GitHub PR İnceleme Botu.<br>
+              &bull; Takım genelinde güvenlik &amp; sır sentry kuralları.<br>
+              &bull; Merkezi ince ayar (fine-tuning) veri seti toplama paneli.
+            </div>
+          </div>
+          <div style="background: rgba(0,229,255,0.05); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #67e8f9;">
+            Hedef Kitle: Hızlı hareket eden mühendislik departmanları (5-50 geliştirici)
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(118,185,0,0.3); background: rgba(118,185,0,0.025);">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-nvidia); font-size:10px; font-weight:700;">KURUMSAL PİLOT</div>
+            <div class="card-title" style="color: var(--accent-nvidia); font-size:14px;">On-Prem Pilot ($1,500 / ay)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; Müşteri donanımında 3 aylık rehberli pilot uygulama.<br>
+              &bull; Canlı kurumsal SQL şema kilitleri.<br>
+              &bull; Yıllık özel On-Premises kurumsal SLA lisansına dönüşüm ($25k+ ARR).
+            </div>
+          </div>
+          <div style="background: rgba(118,185,0,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #bbf7d0;">
+            Düşük Giriş Bariyeri: Kurumsal satın alma sürtünmesini en aza indirir
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>PAZARA GİRİŞ STRATEJİSİ</span>
+      <span>GERÇEKÇİ KURUMSAL DÖNÜŞÜM HUNİSİ</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 11: YOL HARİTASI
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">UYGULAMA YOL HARİTASI</span>
+      </div>
+      <div class="slide-num">11 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">12 Aylık Mühendislik & Ticari Yol Haritası</h2>
+      <p class="slide-subtitle">Açık kaynak temelinden kurumsal pilot kurulumlarına geçişi sağlayan net çeyreklik kilometre taşları.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="timeline-container">
+        <!-- Horizontal Timeline Rail with Connected Stations -->
+        <div class="timeline-rail">
+          <!-- Station 1 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#00e5ff; box-shadow:0 0 10px rgba(0,229,255,0.4); color:#00e5ff;">01</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#00e5ff;">Q4 2026</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">TEMEL</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(0,229,255,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Açık Çekirdek &amp; LSP Lansmanı</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Çekirdek Python, C# &amp; SQL motorlarının GitHub sürümü.<br>
+                  &bull; Cursor, Windsurf &amp; VS Code için evrensel LSP.<br>
+                  &bull; Dockerhub çok platformlu konteyner imajı.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#00e5ff; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Durum: Geliştirme Aşamasında
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 2 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#76b900; box-shadow:0 0 10px rgba(118,185,0,0.4); color:#76b900;">02</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#76b900;">Q1 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">ÇIKARIM</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(118,185,0,0.3); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">NVIDIA NIM &amp; Triton Servisi</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Yerel TensorRT-LLM konteyner paketlemesi.<br>
+                  &bull; İlk 3 FinTek / ERP pilot ekibinin sisteme dahil edilmesi.<br>
+                  &bull; GitHub Marketplace üzerinde otomatik PR Bot lansmanı.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#76b900; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Odak: Inception Yığını
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 3 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#a855f7; box-shadow:0 0 10px rgba(168,85,247,0.4); color:#a855f7;">03</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#a855f7;">Q2 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">GENİŞLEME</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(168,85,247,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Çoklu Dil Derleyici Genişlemesi</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Tam JVM bytecode &amp; Rust Cargo derleyici kalkanları.<br>
+                  &bull; Oracle &amp; PostgreSQL canlı şema kilidi motorları.<br>
+                  &bull; İnce ayar veri seti otomatik damıtma hattı.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#a855f7; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Odak: Dil Kapsamı
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 4 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#10b981; box-shadow:0 0 10px rgba(16,185,129,0.4); color:#10b981;">04</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#10b981;">Q3 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">ÖLÇEKLENME</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(16,185,129,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Kurumsal Ölçek &amp; Yıllık Gelir (ARR)</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Kurumsal uyumluluk hazırlığı &amp; SOC2 çerçevesi.<br>
+                  &bull; 5 pilotu tam yıllık On-Prem lisanslarına dönüştürme.<br>
+                  &bull; Tohum yatırım (Seed round) genişlemesinin başlatılması.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#10b981; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Odak: Ticari Büyüme
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>YOL HARİTASI KİLOMETRE TAŞLARI</span>
+      <span>SİSTEMATİK YÜRÜTME STRATEJİSİ</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLAYT 12: EKİP, KAYNAK DAĞILIMI & TALEP
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">LİDERLİK & KAYNAK DAĞILIMI</span>
+      </div>
+      <div class="slide-num">12 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Ekip & Kaynak Dağılımı</h2>
+      <p class="slide-subtitle">Üretken yapay zeka için deterministik derleyici altyapısı inşa eden sistem mühendisleri.</p>
+    </div>
+
+    <div class="slide-body">
+      <!-- Çekirdek Ekip (4 Kurucu Üye) -->
+      <div class="grid-4" style="flex: 0.95; gap: 8px;">
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Emre T.</div>
+            <div style="font-size: 10px; color: var(--accent-cyan); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Kurucu &amp; Kıdemli Yapay Zeka Mimarı</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Sistem mühendisi ve yapay zeka mimarı. Astrix 4 katmanlı bellek içi derleyici hattını, Roslyn AST sentry'sini, LSP sunucusunu ve hata onarım döngüsünü tasarladı.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Ege Y.</div>
+            <div style="font-size: 10px; color: var(--accent-emerald); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Kurucu Ortak &amp; Büyüme Lideri</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Ticari stratejiyi, kurumsal müşteri kazanımını, geliştirici ekosistem büyümesini ve Softably markaları genelindeki pazar genişleme yol haritalarını yöneten kurucu ortak.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Ege A.</div>
+            <div style="font-size: 10px; color: var(--accent-purple); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Ürün &amp; Operasyon Lideri</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Ürün yol haritalarını, geliştirici geri bildirim döngülerini, sprint kilometre taşlarını ve departmanlar arası teknik iş akışı yürütmesini koordine eden operasyon lideri.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Berat Oğuz D.</div>
+            <div style="font-size: 10px; color: #38bdf8; font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Dijital Medya &amp; Topluluk Stratejisti</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Geliştirici topluluk etkileşimini, açık kaynak benimseme kampanyalarını, dokümantasyon medyasını ve kullanıcı geri bildirim kanallarını yöneten dijital stratejist.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kaynak Dağılımı & Talep Kutusu -->
+      <div class="grid-split" style="flex: 1.1;">
+        <div class="card" style="border-color: rgba(118, 185, 0, 0.35); background: rgba(118, 185, 0, 0.03);">
+          <div class="card-title" style="color: var(--accent-nvidia); font-size: 13px;">Talep: NVIDIA Inception İş Ortaklığı</div>
+          <div class="card-desc" style="margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+            <div>&bull; <strong>Teknik Mentorluk:</strong> TensorRT-LLM ve Triton gRPC müdahale optimizasyonu üzerine mimari rehberlik.</div>
+            <div>&bull; <strong>Donanım Erişimi:</strong> Çoklu model kendi kendini onarma döngülerini büyük ölçekte kıyaslamak için NVIDIA GPU Cloud kredileri (DGX / A100).</div>
+            <div>&bull; <strong>Ortak Pazarlama:</strong> Inception dizin listelemesi ve NVIDIA geliştirici ekosistemi genelinde görünürlük.</div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(0, 229, 255, 0.25);">
+          <div class="card-title" style="color: var(--accent-cyan); font-size: 13px;">Planlanan Kaynak Dağılımı</div>
+          <div class="card-desc" style="margin-top: 4px; display: flex; flex-direction: column; gap: 5px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>45% GPU Hesaplama & Kıyaslama:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#00e5ff;">Triton / TensorRT</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>35% Çekirdek Derleyici Mühendisliği:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#a855f7;">Roslyn, JVM, Cargo</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>20% Kurumsal Pilotlar & Hazırlık:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#10b981;">Air-Gap, SecOps</span>
+            </div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#64748b; margin-top:6px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+            İletişim: info@astrix.com.tr &bull; astrix.com.tr
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ASTRIX AI &bull; GİZLİDİR</span>
+      <span>NVIDIA INCEPTION PROGRAMINA HAZIR</span>
+    </div>
+  </div>
+
+</body>
+</html>

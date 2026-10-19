@@ -1,14 +1,14 @@
 # Astrix AI — Local-First Deterministic AI Infrastructure
 
+[![PyPI version](https://badge.fury.io/py/astrix-code.svg)](https://pypi.org/project/astrix-code/)
+[![NVIDIA Inception Member](https://img.shields.io/badge/NVIDIA%20Inception-Member-76B900.svg)](https://www.nvidia.com/en-us/startups/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)]()
+[![VS Code Extension](https://img.shields.io/badge/VS%20Code-v1.1.0-007ACC.svg)](https://marketplace.visualstudio.com/items?itemName=AstrixCode.astrix-vscode-extension)
 [![Determinism](https://img.shields.io/badge/Determinism-100%25%20Verified-cyan.svg)]()
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
-[![NVIDIA CUDA](https://img.shields.io/badge/NVIDIA%20CUDA-Supported-76B900.svg)](https://developer.nvidia.com/cuda-zone)
 [![LSP Ready](https://img.shields.io/badge/LSP-Cursor%20%7C%20Windsurf%20%7C%20VSCode-purple.svg)]()
 
-> **Astrix AI** is an LLM-Agnostic, Local-First Deterministic Code Verification and Compiler Infrastructure. It sits between Large Language Models (LLMs) and production codebases, guaranteeing **zero hallucinations**, native compiler verification, OWASP security guardrails, and isolated sandbox execution before code ever touches disk.
+> **Astrix AI** is an LLM-Agnostic, Local-First Deterministic Code Verification and Compiler Infrastructure (Supported by **NVIDIA Inception**). It sits between Large Language Models (LLMs) and production codebases, guaranteeing **zero hallucinations**, native compiler verification, OWASP security guardrails, and isolated sandbox execution before code ever touches disk.
 
 ---
 
@@ -76,15 +76,36 @@ Astrix AI treats Foundation Models as untrusted probabilistic engines. Every tok
 
 ### 1. Installation
 
-From source:
+**Via PyPI (Recommended):**
+```bash
+pip install astrix-code
+```
 
+**From source:**
 ```bash
 git clone https://github.com/astrix-project/astrix-ai.git
 cd astrix-ai
 pip install -e .
 ```
 
-### 2. Running CLI Commands
+### 2. GitHub Actions CI/CD Integration
+
+Add Astrix Guard to any GitHub repository in `.github/workflows/astrix.yml`:
+
+```yaml
+name: Astrix Deterministic Guard
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: AstrixCode/astrix-ai@v1 # Automated zero-cost AST & PR gatekeeper
+```
+
+### 3. Running CLI Commands
 
 ```bash
 # 1. Verify codebase locally on CPU (0 server cost, zero data leak)

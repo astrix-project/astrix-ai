@@ -21,7 +21,7 @@ class SecuritySentry:
     """
 
     SECRET_PATTERNS = [
-        (r"(?i)(sk-[a-zA-Z0-9]{20,})", "SEC001", "OpenAI / Claude API Key leak detected"),
+        (r"(?i)(sk-(?:proj-)?[a-zA-Z0-9_-]{20,})", "SEC001", "OpenAI / Claude API Key leak detected"),
         (r"(?i)(ghp_[a-zA-Z0-9]{36,})", "SEC002", "GitHub Personal Access Token leak detected"),
         (r"(?i)(AKIA[0-9A-Z]{16})", "SEC003", "AWS Access Key ID leak detected"),
         (r"(?i)(-----BEGIN (RSA|OPENSSH|EC|DSA)? PRIVATE KEY-----)", "SEC004", "Private Cryptographic Key leak detected"),

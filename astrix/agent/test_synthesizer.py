@@ -6,7 +6,7 @@ in the Dynamic Sandbox Runner, and validates code correctness under edge cases.
 """
 
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, Tuple
 from astrix.agent.llm_provider import BaseLLMProvider
 from astrix.compiler.sandbox_runner import SandboxRunner, SandboxExecutionResult
 
@@ -69,3 +69,36 @@ class AstrixTestSynthesizer:
             execution_result=exec_result,
             summary=summary
         )
+
+    def generate_standalone_test_file(self, target_file_path: str, output_test_path: Optional[str] = None) -> Tuple[bool, str, str]:
+        """
+        Generates a verified, standalone regression test file on disk for the given source file.
+        Returns: (success: bool, saved_path: str, summary: str)
+        """
+        import os
+        abs_target = os.path.abspath(target_file_path)
+        if not os.path.exists(abs_target):
+            return False, "", f"Target file does not exist: {target_file_path}"
+
+        with open(abs_target, "r", encoding="utf-8", errors="replace") as f:
+            source_code = f.read()
+
+        _, ext = os.path.splitext(abs_target)
+        lang = "python" if ext.lower() == ".py" else "typescript" if ext.lower() in (".ts", ".js") else "csharp"
+
+        result = self.generate_and_verify(source_code, language=lang)
+        if not result.passed:
+            return False, "", f"Synthesized tests failed validation: {result.summary}"
+
+        if not output_test_path:
+            base_dir = os.path.dirname(abs_target)
+            file_name = os.path.splitext(os.path.basename(abs_target))[0]
+            tests_dir = os.path.join(base_dir, "tests")
+            os.makedirs(tests_dir, exist_ok=True)
+            output_test_path = os.path.join(tests_dir, f"test_{file_name}_regression{ext}")
+
+        with open(output_test_path, "w", encoding="utf-8") as f:
+            f.write(result.test_code)
+
+        return True, output_test_path, f"Successfully created regression test suite at {output_test_path}"
+

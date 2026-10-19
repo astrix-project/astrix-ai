@@ -97,6 +97,19 @@ class PythonScopeVisitor(ast.NodeVisitor):
     def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef):
         self.visit_FunctionDef(node)  # type: ignore
 
+    def visit_Lambda(self, node: ast.Lambda):
+        self.ast_node_count += 1
+        self.push_scope()
+        for arg in node.args.args:
+            self.add_symbol(arg.arg)
+        if node.args.vararg:
+            self.add_symbol(node.args.vararg.arg)
+        if node.args.kwarg:
+            self.add_symbol(node.args.kwarg.arg)
+        self.generic_visit(node)
+        self.pop_scope()
+
+
     def visit_ClassDef(self, node: ast.ClassDef):
         self.ast_node_count += 1
         self.add_symbol(node.name)

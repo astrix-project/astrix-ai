@@ -309,7 +309,13 @@ def get_provider(provider_type: str, model_name: str = "mock-gpt-4o", **kwargs) 
         return AnthropicProvider(model_name=model_name, **kwargs)
     elif provider_type in ("gemini", "google"):
         return GeminiProvider(model_name=model_name, **kwargs)
+    elif provider_type in ("triton", "nvidia-triton"):
+        from astrix.inference.triton_client import TritonInferenceProvider
+        return TritonInferenceProvider(model_name=model_name, **kwargs)
+    elif provider_type in ("tensorrt", "trt", "tensorrt-llm"):
+        from astrix.inference.tensorrt_engine import TensorRTLLMProvider
+        return TensorRTLLMProvider(model_name=model_name, **kwargs)
     else:
         raise ValueError(
-            f"Unsupported provider type: '{provider_type}'. Supported: mock, ollama, openai, generic, deepseek, vllm, groq, anthropic, gemini"
+            f"Unsupported provider type: '{provider_type}'. Supported: mock, ollama, triton, tensorrt, openai, generic, deepseek, vllm, groq, anthropic, gemini"
         )

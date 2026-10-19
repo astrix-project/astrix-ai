@@ -205,6 +205,25 @@ class CSharpCompilerEngine(BaseCompilerEngine):
                         )
                     )
 
+        # Step 5: CS1002 Missing Semicolon Check
+        for line_idx, line in enumerate(lines, start=1):
+            clean_line = re.sub(r'//.*$', '', line).strip()
+            if not clean_line or clean_line.endswith(("{", "}", ":", ",", ";")):
+                continue
+            if clean_line.startswith(("using ", "namespace ", "class ", "struct ", "interface ", "enum ", "public ", "private ", "protected ", "internal ")):
+                continue
+            if re.search(r'(?:=|\breturn\b|\bthrow\b|\bConsole\.|\bint\b|\bstring\b|\bvar\b)', clean_line):
+                diagnostics.append(
+                    Diagnostic(
+                        line=line_idx,
+                        column=len(line) + 1,
+                        code="CS1002",
+                        message="; expected",
+                        severity=DiagnosticSeverity.ERROR,
+                        source_line=line
+                    )
+                )
+
         elapsed_ms = (time.perf_counter() - start_time) * 1000
         has_errors = any(d.severity == DiagnosticSeverity.ERROR for d in diagnostics)
 

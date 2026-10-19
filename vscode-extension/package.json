@@ -1,48 +1,118 @@
 {
   "name": "astrix-vscode-extension",
   "displayName": "Astrix AI — Local Deterministic Code Guard",
-  "description": "Zero-server-cost local compiler verification & AI determinism loop for VS Code.",
-  "version": "1.0.0",
-  "publisher": "astrix-ai",
+  "description": "Zero-server-cost local compiler verification, inline ghost text & AI determinism loop for VS Code.",
+  "version": "1.1.0",
+  "publisher": "AstrixCode",
+  "icon": "icon.png",
   "engines": {
     "vscode": "^1.75.0"
   },
   "categories": [
     "Linters",
     "Programming Languages",
-    "Testing"
+    "Testing",
+    "Snippets"
   ],
   "activationEvents": [
-    "onLanguage:python",
-    "onLanguage:csharp",
-    "onLanguage:typescript",
-    "onLanguage:javascript",
-    "onLanguage:sql"
+    "onStartupFinished"
   ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "astrix.checkFile",
-        "title": "Astrix: Verify Current File (Local CPU)"
+        "title": "Astrix: Verify Current File (Local AST)",
+        "category": "Astrix AI"
       },
       {
         "command": "astrix.checkWorkspace",
-        "title": "Astrix: Verify Workspace (Zero Server Cost)"
+        "title": "Astrix: Verify Workspace (Zero Server Cost)",
+        "category": "Astrix AI"
+      },
+      {
+        "command": "astrix.selfHealSelection",
+        "title": "Astrix: Self-Heal Code Selection (Compiler Loop)",
+        "category": "Astrix AI"
+      },
+      {
+        "command": "astrix.auditPerformance",
+        "title": "Astrix: Run Code Health & Performance Audit",
+        "category": "Astrix AI"
+      },
+      {
+        "command": "astrix.undoSnapshot",
+        "title": "Astrix: Time-Travel Undo Last AI Mutation",
+        "category": "Astrix AI"
+      },
+      {
+        "command": "astrix.showGraph",
+        "title": "Astrix: Inspect Cross-File Symbol Dependency Graph",
+        "category": "Astrix AI"
+      },
+      {
+        "command": "astrix.activateLicense",
+        "title": "Astrix: Activate License Key (Pro / Team / Enterprise)",
+        "category": "Astrix AI"
       }
     ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "astrix.selfHealSelection",
+          "when": "editorHasSelection",
+          "group": "astrix@1"
+        },
+        {
+          "command": "astrix.auditPerformance",
+          "group": "astrix@2"
+        },
+        {
+          "command": "astrix.checkFile",
+          "group": "astrix@3"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "astrix-sidebar-view",
+          "title": "Astrix AI",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "astrix-sidebar-view": [
+        {
+          "type": "webview",
+          "id": "astrix.sidebarView",
+          "name": "Astrix Intelligence Guard"
+        }
+      ]
+    },
     "configuration": {
       "title": "Astrix AI",
       "properties": {
+        "astrix.enableInlineCompletion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable real-time inline ghost text code suggestions (accepted with Tab)"
+        },
         "astrix.provider": {
           "type": "string",
           "default": "ollama",
-          "description": "Local LLM Provider (ollama, mock, openai)"
+          "description": "LLM Provider (ollama, triton, tensorrt, mock, openai, anthropic)"
         },
         "astrix.model": {
           "type": "string",
           "default": "qwen2.5-coder:1.5b",
           "description": "Model identifier"
+        },
+        "astrix.licenseKey": {
+          "type": "string",
+          "default": "",
+          "description": "Astrix AI Pro Enterprise License Key"
         }
       }
     }

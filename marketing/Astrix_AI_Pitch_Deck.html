@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astrix AI — Executive Pitch Deck (NVIDIA Inception & Investor Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------
+       Executive Print Dimensions: A4 Landscape (297mm x 210mm)
+       Tight, High-Density Industrial Aesthetic
+       ------------------------------------------------------------- */
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: #0d121c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-inner: rgba(255, 255, 255, 0.03);
+      --accent-cyan: #00e5ff;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --accent-nvidia: #76b900;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      background-color: #020306;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 30px 0;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        padding: 0 !important;
+        gap: 0 !important;
+        background: transparent !important;
+      }
+      .slide-container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        border: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Floating Action Bar */
+    .action-bar {
+      position: fixed;
+      top: 16px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      gap: 12px;
+      background: rgba(13, 17, 26, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.7);
+    }
+    .btn-print {
+      background: linear-gradient(135deg, #76b900, #00e5ff);
+      color: #000;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(118, 185, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-print:hover {
+      transform: scale(1.02);
+    }
+
+    /* Slide Canvas */
+    .slide-container {
+      width: 297mm;
+      height: 210mm;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 4% 6%, rgba(0, 229, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 96% 94%, rgba(118, 185, 0, 0.035) 0%, transparent 45%);
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      padding: 28px 40px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--accent-cyan);
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .slide-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Headings */
+    .slide-title-wrap {
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .slide-title {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.18;
+    }
+    .slide-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    /* Body Flex Area (prevents floating in center) */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 9.5px;
+      color: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; flex: 1; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; flex: 1; }
+    .grid-split-rev { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; flex: 1; }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      position: relative;
+    }
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-bottom {
+      margin-top: auto;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .matrix-table th {
+      text-align: left;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      color: #94a3b8;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+    }
+    .matrix-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 10.8px;
+    }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .badge-pass { color: var(--accent-emerald); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .badge-fail { color: var(--accent-rose); font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+    /* Code Terminal Display */
+    .terminal-box {
+      background: #05070c;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.5;
+      padding: 12px 14px;
+      color: #cbd5e1;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px;
+      color: #64748b;
+    }
+    .terminal-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+    .badge-nvidia { background: rgba(118, 185, 0, 0.1); border: 1px solid rgba(118, 185, 0, 0.3); color: #76b900; }
+    .badge-cyan { background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); color: #00e5ff; }
+    .badge-purple { background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #a855f7; }
+    .badge-rose { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #f43f5e; }
+    .badge-emerald { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981; }
+
+    /* Flowchart Loop Styles (Slide 3) */
+    .flow-loop-box {
+      background: #050811;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 7px;
+      position: relative;
+    }
+    .flow-step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 6px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .flow-step-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    /* Real Code Diff Styles (Slide 3) */
+    .diff-container {
+      background: #04060b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      line-height: 1.45;
+    }
+    .diff-block {
+      background: #070a12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 6px 9px;
+      overflow: hidden;
+    }
+    .diff-err-line {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .diff-fix-line {
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.16);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* Horizontal Bar Chart (Slide 6) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      padding: 9px 12px;
+    }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 88px 1fr 52px;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+    }
+    .bar-track {
+      background: rgba(255, 255, 255, 0.06);
+      height: 9px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    /* NVIDIA Architecture Diagram (Slide 8) */
+    .arch-container {
+      background: #04060b;
+      border: 1px solid rgba(118, 185, 0, 0.28);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* LSP Editor Mockup (Slide 9) */
+    .ide-window {
+      background: #080c14;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+      height: 100%;
+    }
+    .ide-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 9.5px;
+      color: #94a3b8;
+    }
+    .ide-code-area {
+      padding: 7px 10px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .ide-tooltip {
+      background: #111827;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin-top: 4px;
+      font-size: 9.2px;
+      color: #fca5a5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    /* Horizontal Roadmap Timeline (Slide 11) */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .timeline-rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 12px;
+    }
+    .timeline-rail::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 36px;
+      right: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, #00e5ff 0%, #76b900 33%, #a855f7 66%, #10b981 100%);
+      z-index: 1;
+    }
+    .timeline-station {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timeline-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #07090e;
+      border: 2px solid #00e5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Print Button -->
+  <div class="action-bar no-print">
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zm1 2h4v2H6V3zm6 8v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2h8zm1-3a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>
+      Save as PDF (Ctrl + P)
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 1: COVER
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">NVIDIA INCEPTION CANDIDATE</span>
+      </div>
+      <div class="slide-num">01 / 12</div>
+    </div>
+
+    <div class="slide-body" style="justify-content: center; gap: 20px;">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--accent-nvidia); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.04em;">
+          &bull; ACCELERATED LOCAL COMPILER INFRASTRUCTURE
+        </div>
+        <h1 style="font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 14px;">
+          Intercepting Compile-Time & Schema Defects in AI Code Generation Before Workspace Writes
+        </h1>
+        <p style="font-size: 16px; color: var(--text-muted); max-width: 86%; line-height: 1.5; margin-bottom: 22px;">
+          An LLM-Agnostic, in-memory compiler and security guardrail. Intercepts raw model inference, validates native Roslyn C#, Python AST, and MS SQL schema locks, and self-corrects invalid code locally before workspace writes.
+        </p>
+
+        <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+          <div class="badge badge-nvidia" style="padding: 6px 14px; font-size: 11.5px;">
+            Target Stack: NVIDIA TensorRT-LLM &bull; Triton Inference Server &bull; Local CUDA
+          </div>
+          <div class="badge badge-cyan" style="padding: 6px 14px; font-size: 11.5px;">
+            Air-Gapped &bull; Zero Egress in Local Mode &bull; Open-Core Architecture
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Proof Strip -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); padding: 12px 16px; border-radius: 8px;">
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">REGRESSION TESTBED</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-rose); margin-top: 2px;">10 of 10 Intercepted*</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">AST PARSER OVERHEAD (WARM)</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-cyan); margin-top: 2px;">&lt;2.5ms / Pass</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">DEPLOYMENT ARCHITECTURE</div>
+          <div style="font-size: 17px; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;">Air-Gapped & Local</div>
+        </div>
+        <div>
+          <div style="font-size: 10px; color: #64748b; font-family: 'JetBrains Mono', monospace;">HARDWARE FOOTPRINT</div>
+          <div style="font-size: 17px; font-weight: 800; color: #fff; margin-top: 2px;">GTX 1660 <span style="font-size:11px; color:#94a3b8; font-weight:500;">(Edge)</span> &bull; H100 <span style="font-size:11px; color:#94a3b8; font-weight:500;">(Target)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ASTRIX AI &bull; EXECUTIVE PITCH DECK (*10 Curated Injection Test Cases)</span>
+      <span>astrix.com.tr &bull; info@astrix.com.tr</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 2: THE REAL PROBLEM
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-rose); border-color: rgba(244,63,94,0.3);">THE PROBLEM</span>
+      </div>
+      <div class="slide-num">02 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Probabilistic Code Fragility in Production</h2>
+      <p class="slide-subtitle">LLMs predict the next most likely token — they have zero native concept of compiler scopes, schema locks, or memory bounds.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">01 &bull; COMPILATION FAILURES</div>
+            <div class="card-title">High First-Pass Build Failure Rates</div>
+            <div class="card-desc">Frontier and open-weight coding LLMs frequently synthesize code that fails native build verification due to missing imports, undeclared types (CS0246), or undefined symbols (CS0103).</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Observed Pattern:</strong> LLMs routinely synthesize code with undeclared types (CS0246), undefined symbols (CS0103), and unindexed database queries.
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">02 &bull; ZERO-TOLERANCE SECTORS</div>
+            <div class="card-title">Schema & Relational Disconnect</div>
+            <div class="card-desc">Banking, ERP, and healthcare backends operate on strictly typed relational databases. Models hallucinate unindexed columns, incorrect foreign keys, or unparameterized queries that fail under live schema validation.</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Production Impact:</strong> Silent logic and schema mismatches trigger runtime rollbacks and transaction locks.
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(244,63,94,0.25);">
+          <div class="card-top">
+            <div style="color: var(--accent-rose); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;">03 &bull; SECURITY RISKS</div>
+            <div class="card-title">Accidental Key Leaks & Injection Flaws</div>
+            <div class="card-desc">Models inadvertently suggest code containing hardcoded test API keys (AWS, OpenAI tokens), dynamic `eval()` calls, or unsanitized string interpolations that bypass standard developer visual reviews.</div>
+          </div>
+          <div style="background: rgba(244,63,94,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #fda4af;">
+            <strong>Compliance Vulnerability:</strong> Blocks regulated enterprises from adopting autonomous coding agents.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ENTERPRISE CODE FRAGILITY</span>
+      <span>BRIDGING PROBABILISTIC LLMS WITH RIGID COMPILERS</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 3: THE SOLUTION
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">THE SOLUTION</span>
+      </div>
+      <div class="slide-num">03 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">The Astrix Determinism Loop</h2>
+      <p class="slide-subtitle">A closed-loop compiler gatekeeper that catches build errors locally and self-corrects via LLM before developer delivery.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <!-- Visual Flowchart Diagram -->
+        <div class="flow-loop-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="color:var(--accent-cyan); font-weight:700; font-size:12.5px; font-family:'JetBrains Mono',monospace;">
+              CLOSED-LOOP GATEKEEPER FLOW
+            </div>
+            <span class="badge badge-cyan">In-Memory Interception</span>
+          </div>
+
+          <!-- Flow Step 1: Model -->
+          <div class="flow-step" style="border-color:rgba(0,229,255,0.3); background:rgba(0,229,255,0.04);">
+            <div class="flow-step-icon" style="background:rgba(0,229,255,0.2); color:#00e5ff;">01</div>
+            <div style="flex:1;">
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Generative LLM (Local CUDA / Cloud)</div>
+              <div style="font-size:10px; color:#94a3b8;">Inference stream synthesized from prompt &bull; Raw unverified token output</div>
+            </div>
+          </div>
+
+          <!-- Down Arrow 1 -->
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; color:#00e5ff; font-family:'JetBrains Mono',monospace; font-size:9.5px; margin:-2px 0;">
+            <span style="font-size:12px; font-weight:900;">&darr;</span>
+            <span style="color:#94a3b8;">In-Line Stream Interception (&lt;2.5ms AST parse)</span>
+          </div>
+
+          <!-- Flow Step 2: Sentry Gate -->
+          <div class="flow-step" style="border-color:rgba(168,85,247,0.35); background:rgba(168,85,247,0.04);">
+            <div class="flow-step-icon" style="background:rgba(168,85,247,0.2); color:#a855f7;">02</div>
+            <div style="flex:1;">
+              <div style="font-size:11.5px; font-weight:700; color:#fff;">Astrix In-Memory Sentry (Layer 2 &amp; 2.5)</div>
+              <div style="font-size:10px; color:#94a3b8;">Roslyn C# &amp; Python AST &bull; MS SQL Schema Lock &bull; Secret Sentry Scan</div>
+            </div>
+          </div>
+
+          <!-- Down Arrow 2 -->
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; color:#a855f7; font-family:'JetBrains Mono',monospace; font-size:9.5px; margin:-2px 0;">
+            <span style="font-size:12px; font-weight:900;">&darr;</span>
+            <span style="color:#94a3b8;">Deterministic Compiler &amp; Schema Gatekeeper Evaluation</span>
+          </div>
+
+          <!-- Branching Gate (Fork) -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <!-- Loop Back (Failed) -->
+            <div style="border:1px solid rgba(244,63,94,0.35); background:rgba(244,63,94,0.04); border-radius:6px; padding:7px 9px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="color:var(--accent-rose); font-weight:700; font-size:10.5px; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:4px;">
+                  <span>&#10006;</span> DEFECT CAUGHT
+                </div>
+                <div style="font-size:9.5px; color:#fda4af; margin-top:2px; line-height:1.35;">
+                  Compiler diagnostics (CS0246, SQL errors) synthesized into structured repair prompt.
+                </div>
+              </div>
+              <div style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#f43f5e; display:flex; align-items:center; gap:4px; font-weight:600;">
+                <span>&#8634;</span>
+                <span>Feedback Loop (1.6ms &ndash; 3.0ms excl. LLM)</span>
+              </div>
+            </div>
+
+            <!-- Pass Forward (Clean) -->
+            <div style="border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.04); border-radius:6px; padding:7px 9px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="color:var(--accent-emerald); font-weight:700; font-size:10.5px; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; gap:4px;">
+                  <span>&#10004;</span> CLEAN PASS
+                </div>
+                <div style="font-size:9.5px; color:#86efac; margin-top:2px; line-height:1.35;">
+                  Zero compiler warnings, valid schema locks, and safe dynamic sandbox exit codes.
+                </div>
+              </div>
+              <div style="margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#10b981; display:flex; align-items:center; gap:4px; font-weight:600;">
+                <span>&#8594;</span>
+                <span>Write to Workspace / Disk</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Footer Note -->
+          <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); padding:5px 8px; border-radius:5px; font-size:9.5px; color:#94a3b8; display:flex; justify-content:space-between; margin-top:2px;">
+            <span>&bull; Air-Gapped in Local Mode (Zero Egress)</span>
+            <span style="color:#00e5ff; font-family:'JetBrains Mono',monospace;">Verification: 1.6ms &ndash; 3.0ms / iter (excl. LLM)</span>
+          </div>
+        </div>
+
+        <!-- Illustrative Before / After Code Diff -->
+        <div class="diff-container">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+            <div style="color:#fff; font-weight:700; font-size:11.8px; font-family:'JetBrains Mono',monospace;">
+              Illustrative Example: C# Roslyn Self-Healing
+            </div>
+            <span class="badge badge-emerald">Unit Test Fixture &bull; Mock Provider</span>
+          </div>
+
+          <!-- Pass 1: Raw LLM Output (Failed) -->
+          <div class="diff-block">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="color:#fda4af; font-weight:700;">[Pass 1: Raw LLM Output &bull; Intercepted]</span>
+              <span style="color:#f43f5e; font-size:9px;">CS0246 &bull; CS0103</span>
+            </div>
+            <div style="color:#94a3b8;">
+              <span style="color:#64748b;">1</span> namespace AstrixApp {<br>
+              <span style="color:#64748b;">2</span> &nbsp;&nbsp;public class OrderService {<br>
+              <span style="color:#64748b;">3</span> &nbsp;&nbsp;&nbsp;&nbsp;public string ProcessOrder(int orderId) {<br>
+              <span style="color:#64748b;">4</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var data = new { Id = orderId, Status = "Completed" };<br>
+              <span style="color:#64748b;">5</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string json = <span class="diff-err-line">JsonSerializer</span>.Serialize(data);<br>
+              <span style="color:#64748b;">6</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="diff-err-line">logMessage</span>);<br>
+              <span style="color:#64748b;">7</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return json; } }
+            </div>
+            <div style="background:rgba(244,63,94,0.12); border:1px solid rgba(244,63,94,0.3); border-radius:4px; padding:3px 6px; margin-top:4px; font-size:9px; color:#fda4af;">
+              &#10006; <strong>Astrix Sentry Caught:</strong> CS0246 'JsonSerializer' missing using &bull; CS0103 'logMessage' undefined. Intercepted &amp; blocked before disk write!
+            </div>
+          </div>
+
+          <!-- Pass 2: Healed via Astrix Feedback -->
+          <div class="diff-block" style="border-color:rgba(16,185,129,0.3); background:#060d13;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+              <span style="color:#86efac; font-weight:700;">[Pass 2: Self-Corrected via Astrix Feedback]</span>
+              <span style="color:#10b981; font-weight:700; font-size:9px;">0 Errors &bull; Verified Clean (1.9ms)</span>
+            </div>
+            <div style="color:#cbd5e1;">
+              <span style="color:#64748b;">1</span> using System;<br>
+              <span style="color:#64748b;">2</span> <span class="diff-fix-line">using System.Text.Json;</span> <span style="color:#10b981;">// &#8592; Auto-injected by feedback</span><br>
+              <span style="color:#64748b;">3</span> namespace AstrixApp { public class OrderService {<br>
+              <span style="color:#64748b;">4</span> &nbsp;&nbsp;public string ProcessOrder(int orderId) {<br>
+              <span style="color:#64748b;">5</span> &nbsp;&nbsp;&nbsp;&nbsp;var data = new { Id = orderId, Status = "Completed" };<br>
+              <span style="color:#64748b;">6</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="diff-fix-line">string logMessage = $"Order #{orderId}";</span><br>
+              <span style="color:#64748b;">7</span> &nbsp;&nbsp;&nbsp;&nbsp;string json = JsonSerializer.Serialize(data);<br>
+              <span style="color:#64748b;">8</span> &nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(logMessage); return json; } } }
+            </div>
+            <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:4px; padding:3px 6px; margin-top:4px; font-size:9px; color:#86efac;">
+              &#10004; <strong>Verified Resolution:</strong> Resolved via 2-pass feedback loop (unit test). Verified clean in 1.9ms (excl. LLM inference) &#8594; Safe workspace write!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>GATEKEEPER ARCHITECTURE</span>
+      <span>INTERCEPTS COMPILE & SCHEMA DEFECTS BEFORE WORKSPACE WRITES</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 4: 4-LAYER IN-MEMORY PIPELINE
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">DEEP TECH PIPELINE</span>
+      </div>
+      <div class="slide-num">04 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">4-Layer In-Memory Verification Engine</h2>
+      <p class="slide-subtitle">Multi-stage architecture bridging statistical generative models with rigid language compilers.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-cyan); font-size:11px; font-weight:800;">LAYER 1 &bull; GENERATOR</div>
+            <div class="card-title" style="font-size:13px;">LLM-Agnostic Interface</div>
+            <div class="card-desc">Enforces strict structured JSON schemas. Connects to local runtimes (Ollama / planned Triton) or cloud endpoints (Claude, OpenAI, DeepSeek).</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Input: Multi-File Context
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-purple); font-size:11px; font-weight:800;">LAYER 2 &bull; COMPILER</div>
+            <div class="card-title" style="font-size:13px;">Native AST Gatekeepers</div>
+            <div class="card-desc">In-memory symbol & type analyzers:<br>&bull; C# Roslyn syntax tree & scope<br>&bull; Python `ast` syntax resolver<br>&bull; MS SQL `sp_describe` schema lock<br>&bull; TypeScript AST (Go & Rust syntax experimental)</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Latency: &lt;15ms overhead (warm/cached)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-rose); font-size:11px; font-weight:800;">LAYER 2.5 &bull; SECURITY</div>
+            <div class="card-title" style="font-size:13px;">Security & Secret Sentry</div>
+            <div class="card-desc">Blocks hardcoded API secrets (OpenAI, AWS, JWT) and dangerous dynamic vectors (`eval()`, `exec()`, `pickle.loads()`, and unparameterized SQL interpolations).</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Coverage: Secrets, eval/exec, pickle, SQL injection patterns
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-emerald); font-size:11px; font-weight:800;">LAYER 3 &bull; SANDBOX</div>
+            <div class="card-title" style="font-size:13px;">Dynamic Sandbox Runner</div>
+            <div class="card-desc">Isolated 3.0s execution sandbox. Traps runtime division-by-zero, crash faults, and infinite loops. Auto-synthesizes smoke tests and verifies green exit codes.</div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px;">
+            Execution: Subprocess Isolation
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>TECHNICAL PIPELINE</span>
+      <span>IN-MEMORY COMPILER & SENTINEL GATES</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 5: LIVE CLI PRODUCT PROOF (VS CODE TERMINAL)
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-emerald); border-color: rgba(16,185,129,0.3);">LIVE PRODUCT PROOF</span>
+      </div>
+      <div class="slide-num">05 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Live Product Execution: Astrix CLI in VS Code</h2>
+      <p class="slide-subtitle">Actual runtime execution trace scanning workspace source files (106ms &ndash; 182ms run-to-run range across 40 files).</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <!-- Live Terminal Output Console (Crisp Vector Render) -->
+        <div style="background: #050811; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+          <!-- Terminal Title Bar -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; color: #94a3b8; font-family: 'JetBrains Mono', monospace;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; display: inline-block;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+              <span style="margin-left: 6px; color: #cbd5e1; font-weight: 600;">VS Code &bull; PowerShell (Local CPU Execution)</span>
+            </div>
+            <span style="color: #10b981; font-weight: 700; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); padding: 2px 7px; border-radius: 4px;">&#10004; 40/40 CLEAN &bull; 141.1ms</span>
+          </div>
+
+          <!-- Terminal Content Body -->
+          <div style="flex: 1; padding: 10px 14px; background: #03060c; font-family: 'JetBrains Mono', monospace; font-size: 9.3px; line-height: 1.44; color: #cbd5e1; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <!-- Command Prompt Line -->
+              <div style="margin-bottom: 5px;">
+                <span style="color: #64748b;"><span style="color:#10b981;">PS</span> C:\Users\emret\...\Astrix AI&gt;</span> <span style="color: #f8fafc; font-weight: 700;">astrix check .</span>
+              </div>
+              
+              <!-- Banner -->
+              <div style="color: #00e5ff; font-weight: 800; font-size: 10.2px; display: flex; align-items: center; gap: 5px;">
+                <span>&#9889;</span><span>ASTRIX LOCAL-FIRST COMPILER CHECKER v1.0</span>
+              </div>
+              <div style="color: rgba(255,255,255,0.12); margin: 2px 0;">====================================================================</div>
+              <div style="color: #94a3b8; font-size: 8.8px; margin-bottom: 3px; display: flex; justify-content: space-between;">
+                <span><strong style="color: #38bdf8;">[*] Target:</strong> .\Astrix AI (40 files queued)</span>
+                <span><strong style="color: #10b981;">[*] Engine:</strong> Local CPU (0 Server Egress)</span>
+              </div>
+              <div style="color: rgba(255,255,255,0.12); margin-bottom: 6px;">====================================================================</div>
+
+              <!-- Stream of Verified Files -->
+              <div style="display: flex; flex-direction: column; gap: 2.2px; font-size: 9px;">
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">benchmark.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(4.1ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">server.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(3.3ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/agent/generator.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.6ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/csharp_engine.py</span> <span style="color: #10b981; font-size: 8px; font-weight:600;">(CSHARP)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(3.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/security_sentry.py</span> <span style="color: #f43f5e; font-size: 8px; font-weight:600;">(SENTRY)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/sql_engine.py</span> <span style="color: #f59e0b; font-size: 8px; font-weight:600;">(SQL)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(2.4ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/typescript_engine.py</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TS)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.9ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/go_engine.py</span> <span style="color: #38bdf8; font-size: 8px; font-weight:600;">(GO)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.4ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/rust_engine.py</span> <span style="color: #fb923c; font-size: 8px; font-weight:600;">(RUST)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.2ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/compiler/sandbox_runner.py</span> <span style="color: #10b981; font-size: 8px; font-weight:600;">(SANDBOX)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(2.0ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">astrix/core/correction_loop.py</span> <span style="color: #a855f7; font-size: 8px; font-weight:600;">(PYTHON)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.7ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">nuxt-app/nuxt.config.ts</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TYPESCRIPT)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(0.3ms)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span><span style="color: #10b981; font-weight: 700;">[&#10004;]</span> <span style="color: #f1f5f9;">vscode-extension/extension.js</span> <span style="color: #00e5ff; font-size: 8px; font-weight:600;">(TYPESCRIPT)</span></span>
+                  <span style="color: #64748b;">&rarr; <span style="color: #86efac;">Verified Clean</span> <span style="color: #38bdf8;">(1.4ms)</span></span>
+                </div>
+                <div style="color: #64748b; font-size: 8.5px; padding-left: 20px; font-style: italic; margin-top: 1px;">
+                  ... + 27 additional workspace source files verified clean
+                </div>
+              </div>
+            </div>
+
+            <!-- Terminal Execution Summary -->
+            <div style="margin-top: 6px;">
+              <div style="color: rgba(255,255,255,0.12); margin-bottom: 4px;">====================================================================</div>
+              <div style="background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 5px; padding: 4px 8px; color: #86efac; font-weight: 700; font-size: 9.5px; display: flex; justify-content: space-between; align-items: center;">
+                <span><span style="color: #10b981;">&#10004; ASTRIX CHECK PASSED:</span> All 40 files verified clean</span>
+                <span style="color: #10b981; font-size: 9px; font-weight: 800;">(141.1ms total)</span>
+              </div>
+              <div style="color: #64748b; margin-top: 4px; font-size: 9px;">
+                <span style="color:#10b981;">PS</span> C:\Users\emret\...\Astrix AI&gt; <span style="display: inline-block; width: 6px; height: 11px; background: #00e5ff; vertical-align: middle;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Key Engineering Takeaways -->
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="card" style="flex:1; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.025);">
+            <div class="card-title" style="color:var(--accent-emerald); font-size:13px;">Live Runtime Proof &bull; Not a Mockup</div>
+            <div class="card-desc">
+              Demonstrates live CLI invocation (<code>astrix check .</code>) executing directly in developer's active VS Code terminal, verifying clean compiler passes across repository source files in <strong>106ms &ndash; 182ms</strong> (empirically measured on host: <strong>AMD Ryzen 5 PRO 4650G, NVIDIA GTX 1660 Super 6GB, 16GB RAM, Windows 11</strong>; 40 repository source files verified clean).
+            </div>
+          </div>
+          <div class="card" style="flex:1; border-color:rgba(118,185,0,0.3);">
+            <div class="card-title" style="color:var(--accent-nvidia); font-size:13px;">Zero Network Latency & Local Air-Gap</div>
+            <div class="card-desc">
+              Executes entirely on local CPU/GPU with zero cloud roundtrips. Validates AST tree scopes, traps code injection vectors and secret leaks, and ensures clean CI/CD exit codes.
+            </div>
+          </div>
+          <div class="card" style="flex:1; border-color:rgba(0,229,255,0.25);">
+            <div class="card-title" style="color:var(--accent-cyan); font-size:13px;">Automated Git Pre-Commit Hook</div>
+            <div class="card-desc">
+              Integrated with Git repository hooks (<code>.git/hooks/pre-commit</code>). Automatically intercepts non-compiling syntax, broken foreign keys, and leaked API secrets before git commits.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>LIVE PRODUCT EXECUTION</span>
+      <span>REAL RUNTIME PROOF &bull; VS CODE TERMINAL &bull; 106ms &ndash; 182ms RANGE (40 FILES)</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 6: EMPIRICAL BENCHMARK & PROOF (TRACTION)
+       ========================================================================= -->
+  <!-- =========================================================================
+       SLIDE 6: EMPIRICAL BENCHMARK & SYSTEM TELEMETRY
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-emerald); border-color: rgba(16,185,129,0.3);">EMPIRICAL TELEMETRY</span>
+      </div>
+      <div class="slide-num">06 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Empirical Benchmark: 4 Guardrail Telemetry Pillars</h2>
+      <p class="slide-subtitle">Hardware-grounded telemetry measured directly on host workstation (AMD Ryzen 5 PRO 4650G, NVIDIA GTX 1660 Super 6GB, 16GB RAM, Windows 11).</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <div class="card" style="padding: 10px 14px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px;">
+          <div class="card-title" style="font-size: 13px; color: #fff; margin-bottom: 2px;">Empirical Verification Matrix (Real Host Runs)</div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Telemetry Pillar</th>
+                <th>Measured Result</th>
+                <th>Engineering Implication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. In-Memory AST Latency</strong><br><span style="font-size:9.5px; color:#64748b;">Python: 0.19ms &bull; C#: 0.21ms &bull; TS: 0.11ms &bull; SQL: 2.43ms</span></td>
+                <td style="color:#00e5ff; font-weight:700; font-family:'JetBrains Mono',monospace;">&lt;2.5ms / pass</td>
+                <td class="badge-pass">Zero network round-trip; sub-millisecond in-memory parsing</td>
+              </tr>
+              <tr>
+                <td><strong>2. Defect & Sentry Interception</strong><br><span style="font-size:9.5px; color:#64748b;">Curated Regression Suite (Syntax, CS0246/1002, Secrets, eval, SQLi)</span></td>
+                <td style="color:#10b981; font-weight:700; font-family:'JetBrains Mono',monospace;">10 of 10 Intercepted</td>
+                <td class="badge-pass">10 of 10 self-authored injection cases blocked before workspace write</td>
+              </tr>
+              <tr>
+                <td><strong>3. Closed-Loop Verification Overhead</strong><br><span style="font-size:9.5px; color:#64748b;">Verification time per repair iteration (excl. LLM inference)</span></td>
+                <td style="color:#00e5ff; font-weight:700; font-family:'JetBrains Mono',monospace;">1.6ms &ndash; 3.0ms</td>
+                <td class="badge-pass">Sub-3ms compiler verification turnaround before re-prompting</td>
+              </tr>
+              <tr>
+                <td><strong>4. Pre-Commit CI Workspace Scan</strong><br><span style="font-size:9.5px; color:#64748b;">Full scan of all 40 production project files</span></td>
+                <td style="color:#10b981; font-weight:700; font-family:'JetBrains Mono',monospace;">106ms &ndash; 182ms</td>
+                <td class="badge-pass">~2.6ms &ndash; 4.5ms avg per file; zero server cost, runs on CPU/GPU</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top: 6px; font-size: 9.5px; color: #64748b; font-family:'JetBrains Mono',monospace;">
+            Verification Harness: <code>python benchmark.py</code> (available on request) &bull; Runs in &lt;2.0s directly on host
+          </div>
+        </div>
+
+        <div class="card" style="background: rgba(16,185,129,0.03); border-color: rgba(16,185,129,0.25); padding: 10px 13px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px;">
+          <div>
+            <div class="card-title" style="color: var(--accent-emerald); font-size: 13px;">Engineering Execution &amp; Hardware Sovereignty</div>
+            <div class="card-desc" style="display:flex; flex-direction:column; gap:4px; margin-top:3px; font-size:10.8px;">
+              <div>&bull; <strong style="color:#fff;">40 Production Source Files:</strong> Core compiler engines (Python, C#, TS, SQL), CLI &amp; LSP.</div>
+              <div>&bull; <strong style="color:#fff;">20/20 Passing Unit Tests:</strong> Full pass across test suites in 2.3s (<code>python -m unittest</code>).</div>
+              <div>&bull; <strong style="color:#fff;">Edge-to-Cloud Footprint:</strong> Measured on GTX 1660 Super; designed to scale to A100/H100.</div>
+              <div>&bull; <strong style="color:#fff;">Air-Gapped Deployment:</strong> Zero telemetry egress in local mode, total code privacy.</div>
+            </div>
+          </div>
+
+          <!-- Visual Horizontal Bar Chart -->
+          <div class="bar-chart" style="margin: 4px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 2px;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; color:#fff;">Warm In-Memory AST Latency</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--accent-cyan);">&lt;2.5ms (Warm)</span>
+            </div>
+            
+            <!-- TypeScript: 0.11ms -->
+            <div class="bar-item">
+              <span style="color:#00e5ff; font-weight:600;">TypeScript</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 5%; background: linear-gradient(90deg, #00e5ff, #38bdf8); box-shadow: 0 0 6px rgba(0,229,255,0.4);"></div>
+              </div>
+              <span style="color:#00e5ff; font-weight:700; text-align:right;">0.11 ms</span>
+            </div>
+
+            <!-- Python: 0.19ms -->
+            <div class="bar-item">
+              <span style="color:#a855f7; font-weight:600;">Python AST</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 8%; background: linear-gradient(90deg, #a855f7, #c084fc); box-shadow: 0 0 6px rgba(168,85,247,0.4);"></div>
+              </div>
+              <span style="color:#a855f7; font-weight:700; text-align:right;">0.19 ms</span>
+            </div>
+
+            <!-- C#: 0.21ms -->
+            <div class="bar-item">
+              <span style="color:#10b981; font-weight:600;">C# Roslyn</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 9%; background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);"></div>
+              </div>
+              <span style="color:#10b981; font-weight:700; text-align:right;">0.21 ms</span>
+            </div>
+
+            <!-- SQL: 2.43ms -->
+            <div class="bar-item">
+              <span style="color:#f59e0b; font-weight:600;">MS SQL Lock</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 97%; background: linear-gradient(90deg, #f59e0b, #fbbf24); box-shadow: 0 0 6px rgba(245,158,11,0.4);"></div>
+              </div>
+              <span style="color:#f59e0b; font-weight:700; text-align:right;">2.43 ms</span>
+            </div>
+
+            <div style="font-family:'JetBrains Mono',monospace; font-size:8.8px; color:#64748b; text-align:right; margin-top:1px;">
+              ms, warm, GTX 1660 workstation
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.3); padding: 5px 8px; border-radius: 5px; font-family:'JetBrains Mono',monospace; font-size:8.8px; color:#94a3b8; line-height:1.35;">
+            *Measured on host: AMD Ryzen 5 PRO 4650G (6C/12T), NVIDIA GTX 1660 Super (6GB), 16GB RAM, Win 11. Harness available on request.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>EMPIRICAL TELEMETRY</span>
+      <span>REPRODUCIBLE EMPIRICAL HARNESS (AVAILABLE ON REQUEST)</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 7: COMPETITIVE MATRIX
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">COMPETITIVE MOAT</span>
+      </div>
+      <div class="slide-num">07 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Competitive Landscape: Where Astrix Wins</h2>
+      <p class="slide-subtitle">Traditional linters report errors too late; conversational guardrails ignore deep compiler AST syntax trees.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="card" style="padding: 10px 14px;">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Copilot / Cursor</th>
+              <th>SonarQube / Semgrep</th>
+              <th>NVIDIA NeMo Guardrails</th>
+              <th style="color: var(--accent-cyan);">Astrix AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>In-Memory Self-Correction (excl. LLM)</strong></td>
+              <td class="badge-fail">Network round-trip per retry; no pre-write compiler gate</td>
+              <td class="badge-fail">None (Static analysis report only)</td>
+              <td class="badge-fail">Text dialogue re-prompting</td>
+              <td class="badge-pass">In-memory closed-loop (&lt;3ms verification excl. LLM)</td>
+            </tr>
+            <tr>
+              <td><strong>Native Roslyn & Python AST</strong></td>
+              <td class="badge-fail">Post-write editor linting; no pre-write compilation gate</td>
+              <td class="badge-pass">Static rule linter</td>
+              <td class="badge-fail">NLP / Dialogue focus</td>
+              <td class="badge-pass">Rigid AST & Type Engine</td>
+            </tr>
+            <tr>
+              <td><strong>Live SQL Schema Lock</strong></td>
+              <td class="badge-fail">No schema validation</td>
+              <td class="badge-fail">Syntax only</td>
+              <td class="badge-fail">No schema binding</td>
+              <td class="badge-pass">sp_describe Lock</td>
+            </tr>
+            <tr>
+              <td><strong>Runtime Sandbox Execution</strong></td>
+              <td class="badge-fail">Client-side manual run</td>
+              <td class="badge-fail">No execution</td>
+              <td class="badge-fail">No execution</td>
+              <td class="badge-pass">3.0s Isolated Runner</td>
+            </tr>
+            <tr>
+              <td><strong>Air-Gapped Deployment</strong></td>
+              <td class="badge-fail">Requires Cloud Sync</td>
+              <td class="badge-pass">On-Prem Server</td>
+              <td class="badge-pass">Local NeMo Stack</td>
+              <td class="badge-pass">Local-First (Offline)</td>
+            </tr>
+            <tr>
+              <td><strong>Integration Point</strong></td>
+              <td>IDE Frontend</td>
+              <td>CI/CD Pipeline Post-Commit</td>
+              <td>LLM Dialogue Gate</td>
+              <td style="color:#00e5ff; font-weight:700;">In-Line Generation Interceptor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>COMPETITIVE POSITIONING</span>
+      <span>COMPILER INTEGRATION VS. TEXT GUARDRAILS</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 8: NVIDIA STACK ALIGNMENT
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag" style="color: var(--accent-nvidia); border-color: rgba(118,185,0,0.3);">NVIDIA ARCHITECTURE</span>
+      </div>
+      <div class="slide-num">08 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Concrete NVIDIA Stack Integration Architecture</h2>
+      <p class="slide-subtitle">Astrix is designed to sit directly in front of NVIDIA Triton Inference Server and TensorRT-LLM container pipelines.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="arch-container" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <!-- Tier 1: Client Ingress -->
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:#94a3b8;">
+            CLIENT &amp; WORKSPACE LAYER:
+          </div>
+          <div style="display:flex; gap:10px;">
+            <span class="badge" style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.25); color:#00e5ff; padding:4px 10px; font-size:10.5px;">VS Code &amp; Cursor (Universal LSP)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; padding:4px 10px; font-size:10.5px;">Astrix CLI (astrix check .)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; padding:4px 10px; font-size:10.5px;">Git Pre-Commit Hook</span>
+            <span class="badge" style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); color:#38bdf8; padding:4px 10px; font-size:10.5px;">GitHub PR Actions Bot</span>
+          </div>
+        </div>
+
+        <!-- Connector Arrow 1 -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; color:#00e5ff; font-family:'JetBrains Mono',monospace; font-size:10px;">
+          <span style="font-size:13px; font-weight:900;">&darr;</span>
+          <span style="color:#94a3b8;">In-Line Raw Inference Stream Interception (In-Memory Buffer)</span>
+          <span style="font-size:13px; font-weight:900;">&uarr;</span>
+        </div>
+
+        <!-- Tier 2: Astrix Core Sentry & Sidecars -->
+        <div style="background:#070b14; border:1px solid rgba(0,229,255,0.35); border-radius:8px; padding:12px 16px; flex:1.1; display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:800; color:var(--accent-cyan); display:flex; align-items:center; gap:6px;">
+              <span>&#9889;</span> ASTRIX IN-LINE COMPILER SENTRY &amp; DETERMINISM ENGINE
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#10b981; font-weight:700;">In-Memory Latency: &lt;2.5ms / pass</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.2fr 0.9fr 0.9fr; gap:10px; flex:1;">
+            <!-- Core Gate -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:#00e5ff; font-weight:700; font-size:11px;">Layer 2: Multi-Language AST Parsers</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; C# Roslyn syntax tree &amp; scope analyzer (0.21ms)<br>
+                &bull; Python native <code>ast</code> resolver (0.19ms)<br>
+                &bull; TypeScript AST &amp; experimental Go/Rust syntax
+              </div>
+            </div>
+
+            <!-- Sidecar 1: SQL Schema Lock -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:var(--accent-purple); font-weight:700; font-size:11px;">Sidecar: MS SQL Schema Lock</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; Schema-aware parser &amp; sp_describe validation<br>
+                &bull; Validates column schemas &amp; foreign keys<br>
+                &bull; Traps SQL injection patterns &amp; syntax faults
+              </div>
+            </div>
+
+            <!-- Sidecar 2: Dynamic Sandbox -->
+            <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:9px 12px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="color:var(--accent-emerald); font-weight:700; font-size:11px;">Sidecar: 3.0s Isolated Sandbox</div>
+              <div style="font-size:10px; color:#94a3b8; line-height:1.45; margin-top:4px;">
+                &bull; Auto-synthesizes smoke tests<br>
+                &bull; Traps zero-division, faults &amp; hangs<br>
+                &bull; Verifies green exit code before workspace write
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector Arrow 2 -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:8px; color:#76b900; font-family:'JetBrains Mono',monospace; font-size:10px;">
+          <span style="font-size:13px; font-weight:900;">&darr;</span>
+          <span style="color:#94a3b8;">Multi-Turn Generation &amp; Self-Correction Feedback (gRPC / HTTP Streaming)</span>
+          <span style="font-size:13px; font-weight:900;">&uarr;</span>
+        </div>
+
+        <!-- Tier 3: Inference Engines (Live Prototype vs Planned NVIDIA Stack) -->
+        <div style="display:grid; grid-template-columns:1fr 1.15fr; gap:12px; flex:1.2;">
+          <!-- Left: Live Workstation Prototype -->
+          <div style="background:rgba(0,229,255,0.02); border:1px solid rgba(0,229,255,0.35); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-cyan">[&#10004; LIVE PROTOTYPE RUNTIME]</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#64748b;">Workstation Edge</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#fff; margin-bottom:4px;">Local Workstation CUDA / CPU Runtime</div>
+              <div style="font-size:10.5px; color:#94a3b8; line-height:1.45;">
+                &bull; <strong>Engine:</strong> Ollama / Local CPU-CUDA Inference Engine.<br>
+                &bull; <strong>Evaluated Models:</strong> Qwen2.5-Coder-7B, Llama-3.1-8B (Local Ollama).<br>
+                &bull; <strong>Host Hardware:</strong> AMD Ryzen 5 PRO 4650G, GeForce GTX 1660 Super (6GB).<br>
+                &bull; <strong>Data Privacy:</strong> Zero external network egress in local mode.
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.35); border-radius:4px; padding:5px 8px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#67e8f9; margin-top:6px;">
+              Status: Verified operational across 20 unit tests &amp; 40 repo files
+            </div>
+          </div>
+
+          <!-- Right: Planned NVIDIA Inception Stack -->
+          <div style="background:rgba(118,185,0,0.02); border:2px dashed rgba(118,185,0,0.55); border-radius:8px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span class="badge badge-nvidia">[PLANNED INTEGRATION &bull; TARGET Q1 2027]</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#76b900; font-weight:700;">NVIDIA Inception Target</span>
+              </div>
+              <div style="font-size:12.5px; font-weight:700; color:#fff; margin-bottom:4px;">NVIDIA Triton &amp; TensorRT-LLM Pipeline</div>
+              <div style="font-size:10.5px; color:#94a3b8; line-height:1.45;">
+                &bull; <strong>Triton Inference Server:</strong> Low-latency gRPC streaming with dynamic batching.<br>
+                &bull; <strong>TensorRT-LLM &amp; NIM:</strong> Compiled Qwen2.5-Coder &amp; Llama-3.1 containers.<br>
+                &bull; <strong>Target Throughput:</strong> &gt;85 tokens/sec (RTX 4090) / &gt;300 t/s (DGX H100 clusters).<br>
+                &bull; <strong>Multi-Turn Acceleration:</strong> Accelerated feedback retry turnaround (&lt;1.0s target).
+              </div>
+            </div>
+            <div style="background:rgba(118,185,0,0.08); border-radius:4px; padding:5px 8px; font-family:'JetBrains Mono',monospace; font-size:9px; color:#bbf7d0; margin-top:6px;">
+              Roadmap: Q1 2027 integration target via NVIDIA Inception compute resources
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>NVIDIA INCEPTION FOCUS</span>
+      <span>TRITON &bull; TENSORRT-LLM &bull; NIM COMPATIBILITY</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 9: PRODUCT ECOSYSTEM
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">TOOLING SUITE</span>
+      </div>
+      <div class="slide-num">09 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Developer Tooling & Platform Ecosystem</h2>
+      <p class="slide-subtitle">Deployable across local terminals, modern IDEs, and automated enterprise CI/CD pipelines.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-split">
+        <!-- Visual VS Code / Cursor IDE Mockup -->
+        <div class="ide-window" style="border-color:rgba(0,229,255,0.3); display:flex; flex-direction:column; justify-content:flex-start;">
+          <div class="ide-titlebar">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#f43f5e; display:inline-block;"></span>
+              <span style="width:8px; height:8px; border-radius:50%; background:#eab308; display:inline-block;"></span>
+              <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+              <span style="margin-left:6px; color:#cbd5e1; font-weight:600;">VS Code &bull; OrderService.cs</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="badge" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); color:#94a3b8; font-size:8.5px;">Illustrative Rendering &bull; UI Mockup</span>
+              <span style="color:#00e5ff; font-weight:700; font-size:9px;">[● ASTRIX LSP ACTIVE]</span>
+            </div>
+          </div>
+
+          <!-- Breadcrumb -->
+          <div style="padding:3px 10px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.05); font-size:9px; color:#64748b;">
+            AstrixApp &gt; Services &gt; OrderService.cs &gt; ProcessOrder(int orderId)
+          </div>
+
+          <!-- Editor Code Area (Full 18-Line Code Display) -->
+          <div class="ide-code-area" style="padding:6px 10px; line-height:1.38; font-size:9.5px; flex:1;">
+            <div><span style="color:#64748b; margin-right:8px;">1</span><span style="color:#c084fc;">using</span> System;</div>
+            <div><span style="color:#64748b; margin-right:8px;">2</span><span style="color:#64748b;">// Missing directive: using System.Text.Json;</span></div>
+            <div><span style="color:#64748b; margin-right:8px;">3</span><span style="color:#38bdf8;">namespace</span> AstrixApp.Services {</div>
+            <div><span style="color:#64748b; margin-right:8px;">4</span>&nbsp;&nbsp;<span style="color:#38bdf8;">public class</span> <span style="color:#34d399;">OrderService</span> {</div>
+            <div><span style="color:#64748b; margin-right:8px;">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">private readonly</span> IOrderRepository _repo;</div>
+            <div><span style="color:#64748b; margin-right:8px;">6</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">public</span> <span style="color:#60a5fa;">OrderService</span>(IOrderRepository repo) { _repo = repo; }</div>
+            <div><span style="color:#64748b; margin-right:8px;">7</span>&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">public string</span> <span style="color:#60a5fa;">ProcessOrder</span>(<span style="color:#38bdf8;">int</span> orderId) {</div>
+            <div><span style="color:#64748b; margin-right:8px;">8</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">var</span> data = <span style="color:#c084fc;">new</span> { Id = orderId, Status = <span style="color:#fcd34d;">"Completed"</span> };</div>
+            <div><span style="color:#64748b; margin-right:8px;">9</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">string</span> logMessage = <span style="color:#fcd34d;">$"Processing order #{orderId}"</span>;</div>
+            <div><span style="color:#64748b; margin-right:6px;">10</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#38bdf8;">string</span> json = <span style="text-decoration: underline wavy #f43f5e; text-underline-offset: 3px; font-weight:700; color:#fff;">JsonSerializer</span>.Serialize(data);</div>
+            
+            <!-- Hover Diagnostic Tooltip -->
+            <div class="ide-tooltip" style="margin-left:22px; margin-top:3px; margin-bottom:3px;">
+              <div style="font-weight:700; color:#fda4af; display:flex; align-items:center; gap:4px; font-size:9.2px;">
+                <span>&#10006;</span> CS0246: The type or namespace name 'JsonSerializer' could not be found
+              </div>
+              <div style="color:#94a3b8; font-size:8.5px; margin-top:2px;">
+                (are you missing a using directive?) &bull; <strong>Astrix LSP [Roslyn Syntax Analyzer]</strong>
+              </div>
+              <div style="color:#38bdf8; font-size:8.5px; margin-top:2px; display:flex; align-items:center; gap:4px;">
+                <span>&#128161;</span> Quick Fix: Add 'using System.Text.Json;'
+              </div>
+            </div>
+
+            <div><span style="color:#64748b; margin-right:6px;">11</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(logMessage);</div>
+            <div><span style="color:#64748b; margin-right:6px;">12</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_repo.UpdateStatus(orderId, <span style="color:#fcd34d;">"Verified"</span>);</div>
+            <div><span style="color:#64748b; margin-right:6px;">13</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#c084fc;">return</span> json;</div>
+            <div><span style="color:#64748b; margin-right:6px;">14</span>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+            <div><span style="color:#64748b; margin-right:6px;">15</span>&nbsp;&nbsp;}</div>
+            <div><span style="color:#64748b; margin-right:6px;">16</span>}</div>
+          </div>
+
+          <!-- Status Bar -->
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 10px; background:#04060a; border-top:1px solid rgba(255,255,255,0.06); font-size:8.8px; color:#64748b;">
+            <div style="display:flex; gap:10px;">
+              <span style="color:#fda4af; font-weight:700;">&#9888; 1 Error (CS0246)</span>
+              <span>Ln 10, Col 21</span>
+              <span>UTF-8</span>
+              <span>C#</span>
+            </div>
+            <span style="color:#00e5ff;">Astrix Universal LSP &bull; Local Engine</span>
+          </div>
+        </div>
+
+        <!-- Ecosystem Tool Suite (4 Snug Cards) -->
+        <div style="display:flex; flex-direction:column; gap:8px; justify-content:space-between;">
+          <div class="card" style="padding:9px 12px; border-color:rgba(0,229,255,0.25); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-cyan); font-size:12.5px;">Astrix CLI (astrix check .)</div>
+              <span class="badge badge-cyan">CLI Guard</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Local CPU zero-server checker. Git pre-commit hook automatically rejects commits containing uncompilable syntax, broken schemas, or leaked secrets (106ms &ndash; 182ms scan range).
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(168,85,247,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-purple); font-size:12.5px;">Universal LSP Server (astrix lsp)</div>
+              <span class="badge badge-purple">IDE Native</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Standard Language Server Protocol engine powering real-time red underlines and hover diagnostic tooltips in <strong>Cursor, Windsurf &amp; VS Code</strong> without external cloud linters.
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(16,185,129,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:var(--accent-emerald); font-size:12.5px;">Auto-Test Synthesizer</div>
+              <span class="badge badge-emerald">Sandbox Sentry</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Auto-generates edge-case smoke tests for AI code and executes in an isolated 3.0s subprocess sandbox to catch runtime division-by-zero, crash faults, and infinite loops.
+            </div>
+          </div>
+
+          <div class="card" style="padding:9px 12px; border-color:rgba(56,189,248,0.3); justify-content:flex-start; gap:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="card-title" style="color:#38bdf8; font-size:12.5px;">GitHub PR Actions Bot (astrix pr-bot)</div>
+              <span class="badge" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); color:#38bdf8;">CI/CD Bot</span>
+            </div>
+            <div class="card-desc" style="font-size:10.5px; margin-top:2px; line-height:1.4;">
+              Automated GitHub Actions review bot. Inspects incoming PR diffs, executes compiler analysis, and posts executive review reports directly on pull requests.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>DEVELOPER ECOSYSTEM</span>
+      <span>SEAMLESS WORKFLOW INTEGRATION</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 10: BUSINESS MODEL & GTM
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">BUSINESS MODEL</span>
+      </div>
+      <div class="slide-num">10 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">Open-Core Flywheel & Enterprise Pilots</h2>
+      <p class="slide-subtitle">Bottom-up developer adoption fueling high-margin On-Premises pilot contracts.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:#94a3b8; font-size:10px; font-weight:700;">COMMUNITY TIER</div>
+            <div class="card-title" style="color: var(--accent-cyan); font-size:14px;">Open-Source Core ($0)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; Free CLI & Core AST Compilers.<br>
+              &bull; VS Code & Cursor LSP integration.<br>
+              &bull; Drives worldwide developer adoption and GitHub star flywheel.
+            </div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #94a3b8;">
+            Goal: Organic bottom-up developer discovery
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(0,229,255,0.25);">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-cyan); font-size:10px; font-weight:700;">TEAM SAAS TIER</div>
+            <div class="card-title" style="color: #00e5ff; font-size:14px;">Team SaaS ($25 / dev / mo)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; Shared GitHub PR Reviewer Bot.<br>
+              &bull; Team-wide security & secret sentry rules.<br>
+              &bull; Centralized fine-tuning dataset collection dashboard.
+            </div>
+          </div>
+          <div style="background: rgba(0,229,255,0.05); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #67e8f9;">
+            Target: Fast-moving engineering departments (5-50 devs)
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(118,185,0,0.3); background: rgba(118,185,0,0.025);">
+          <div class="card-top">
+            <div style="font-family:'JetBrains Mono',monospace; color:var(--accent-nvidia); font-size:10px; font-weight:700;">ENTERPRISE PILOT</div>
+            <div class="card-title" style="color: var(--accent-nvidia); font-size:14px;">On-Prem Pilot ($1,500 / mo)</div>
+            <div class="card-desc" style="margin-top:4px;">
+              &bull; 3-Month Guided Pilot on client hardware.<br>
+              &bull; Live proprietary SQL schema locks.<br>
+              &bull; Conversion into annual custom On-Premises enterprise SLA ($25k+ ARR).
+            </div>
+          </div>
+          <div style="background: rgba(118,185,0,0.06); padding: 8px 10px; border-radius: 6px; font-size: 10.5px; color: #bbf7d0;">
+            Low Barrier to Entry: Lowers enterprise procurement friction
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>GO-TO-MARKET</span>
+      <span>REALISTIC ENTERPRISE CONVERSION FUNNEL</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 11: ROADMAP
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">EXECUTION ROADMAP</span>
+      </div>
+      <div class="slide-num">11 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">12-Month Engineering & Commercial Roadmap</h2>
+      <p class="slide-subtitle">Clear quarterly milestones transitioning from open-core foundation to enterprise pilot deployments.</p>
+    </div>
+
+    <div class="slide-body">
+      <div class="timeline-container">
+        <!-- Horizontal Timeline Rail with Connected Stations -->
+        <div class="timeline-rail">
+          <!-- Station 1 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#00e5ff; box-shadow:0 0 10px rgba(0,229,255,0.4); color:#00e5ff;">01</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#00e5ff;">Q4 2026</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">FOUNDATION</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(0,229,255,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Open-Core &amp; LSP Launch</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; GitHub release of core Python, C# &amp; SQL engines.<br>
+                  &bull; Universal LSP for Cursor, Windsurf &amp; VS Code.<br>
+                  &bull; Dockerhub multi-platform container image.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#00e5ff; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Status: In Progress
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 2 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#76b900; box-shadow:0 0 10px rgba(118,185,0,0.4); color:#76b900;">02</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#76b900;">Q1 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">INFERENCE</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(118,185,0,0.3); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">NVIDIA NIM &amp; Triton Serving</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Native TensorRT-LLM container packaging.<br>
+                  &bull; Onboard first 3 FinTech / ERP pilot teams.<br>
+                  &bull; Launch automated PR Bot on GitHub Marketplace.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#76b900; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Focus: Inception Stack
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 3 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#a855f7; box-shadow:0 0 10px rgba(168,85,247,0.4); color:#a855f7;">03</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#a855f7;">Q2 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">EXPANSION</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(168,85,247,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Compiler Multi-Lang Expansion</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Full JVM bytecode &amp; Rust Cargo compiler gates.<br>
+                  &bull; Oracle &amp; PostgreSQL live schema lock engines.<br>
+                  &bull; Fine-tuning dataset auto-distillation pipeline.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#a855f7; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Focus: Language Coverage
+              </div>
+            </div>
+          </div>
+
+          <!-- Station 4 -->
+          <div class="timeline-station">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="timeline-node" style="border-color:#10b981; box-shadow:0 0 10px rgba(16,185,129,0.4); color:#10b981;">04</div>
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#10b981;">Q3 2027</div>
+                <div style="font-size:9px; color:#64748b; font-family:'JetBrains Mono',monospace;">SCALE</div>
+              </div>
+            </div>
+            <!-- Milestone Card -->
+            <div class="card" style="border-color:rgba(16,185,129,0.25); padding:10px 12px; margin-top:4px; flex:1;">
+              <div class="card-top">
+                <div class="card-title" style="font-size:12.5px; color:#fff;">Enterprise Scale &amp; ARR</div>
+                <div class="card-desc" style="font-size:10.5px; margin-top:3px; line-height:1.4;">
+                  &bull; Enterprise compliance readiness &amp; SOC2 framework.<br>
+                  &bull; Transition 5 pilots to full annual On-Prem licenses.<br>
+                  &bull; Launch Seed round expansion.
+                </div>
+              </div>
+              <div style="font-size:9.5px; color:#10b981; font-family:'JetBrains Mono',monospace; margin-top:8px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+                Focus: Commercial Growth
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ROADMAP MILESTONES</span>
+      <span>SYSTEMATIC EXECUTION STRATEGY</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SLIDE 12: THE TEAM, RESOURCE ALLOCATION & THE ASK
+       ========================================================================= -->
+  <div class="slide-container">
+    <div class="slide-header">
+      <div class="brand-group">
+        <span class="brand-logo">Astrix AI</span>
+        <span class="brand-tag">LEADERSHIP & RESOURCE ALLOCATION</span>
+      </div>
+      <div class="slide-num">12 / 12</div>
+    </div>
+
+    <div class="slide-title-wrap">
+      <h2 class="slide-title">The Team & Resource Allocation</h2>
+      <p class="slide-subtitle">Systems engineers building the deterministic compiler infrastructure for generative AI.</p>
+    </div>
+
+    <div class="slide-body">
+      <!-- Team Strip (4 Core Members) -->
+      <div class="grid-4" style="flex: 0.95; gap: 8px;">
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Emre T.</div>
+            <div style="font-size: 10px; color: var(--accent-cyan); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Founder &amp; Lead AI Architect</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Systems engineer &amp; AI architect. Designed the Astrix 4-layer in-memory compiler pipeline, Roslyn AST sentry, LSP server, and self-correction loop.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Ege Y.</div>
+            <div style="font-size: 10px; color: var(--accent-emerald); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Co-Founder &amp; Growth Lead</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Co-founder leading commercial strategy, enterprise customer acquisition, developer outreach, and market expansion roadmaps across Softably brands.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Ege A.</div>
+            <div style="font-size: 10px; color: var(--accent-purple); font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Product &amp; Operations Lead</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Operations lead coordinating product roadmaps, developer feedback loops, sprint milestones, and cross-functional technical workflow execution.</div>
+          </div>
+        </div>
+        <div class="card" style="padding: 10px 12px;">
+          <div class="card-top">
+            <div class="card-title" style="font-size: 13px;">Berat Oğuz D.</div>
+            <div style="font-size: 10px; color: #38bdf8; font-weight: 700; font-family:'JetBrains Mono',monospace; margin-top: 2px;">Digital Media &amp; Community</div>
+            <div class="card-desc" style="font-size: 10px; line-height: 1.38; margin-top: 5px;">Digital strategist driving developer community engagement, open-source adoption campaigns, documentation media, and user feedback pipelines.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Allocation & Ask Box -->
+      <div class="grid-split" style="flex: 1.1;">
+        <div class="card" style="border-color: rgba(118, 185, 0, 0.35); background: rgba(118, 185, 0, 0.03);">
+          <div class="card-title" style="color: var(--accent-nvidia); font-size: 13px;">The Ask: NVIDIA Inception Partnership</div>
+          <div class="card-desc" style="margin-top: 4px; display: flex; flex-direction: column; gap: 4px;">
+            <div>&bull; <strong>Technical Mentorship:</strong> Architecture guidance on TensorRT-LLM and Triton gRPC interceptor optimization.</div>
+            <div>&bull; <strong>Hardware Access:</strong> NVIDIA GPU Cloud credits (DGX / A100) to benchmark multi-model self-healing loops at scale.</div>
+            <div>&bull; <strong>Co-Marketing:</strong> Inception directory listing and visibility across the NVIDIA developer ecosystem.</div>
+          </div>
+        </div>
+
+        <div class="card" style="border-color: rgba(0, 229, 255, 0.25);">
+          <div class="card-title" style="color: var(--accent-cyan); font-size: 13px;">Planned Resource Allocation</div>
+          <div class="card-desc" style="margin-top: 4px; display: flex; flex-direction: column; gap: 5px;">
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>45% GPU Compute & Benchmarking:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#00e5ff;">Triton / TensorRT</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>35% Core Compiler Engineering:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#a855f7;">Roslyn, JVM, Cargo</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span><strong>20% Enterprise Pilots & Readiness:</strong></span>
+              <span style="font-family:'JetBrains Mono',monospace; color:#10b981;">Air-Gap, SecOps</span>
+            </div>
+          </div>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#64748b; margin-top:6px; border-top:1px solid rgba(255,255,255,0.06); padding-top:4px;">
+            Contact: info@astrix.com.tr &bull; astrix.com.tr
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>ASTRIX AI &bull; CONFIDENTIAL</span>
+      <span>READY FOR NVIDIA INCEPTION PROGRAM</span>
+    </div>
+  </div>
+
+</body>
+</html>

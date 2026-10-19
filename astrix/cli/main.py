@@ -21,10 +21,14 @@ import sys
 from astrix.agent.generator import AstrixCodeGenerator
 from astrix.agent.llm_provider import get_provider
 from astrix.agent.test_synthesizer import AstrixTestSynthesizer
+from astrix.agent.consensus_arbiter import AstrixConsensusArbiter
 from astrix.compiler.base import CompilationResult
+from astrix.compiler.performance_auditor import AstrixPerformanceAuditor
 from astrix.core.config import AstrixConfig
 from astrix.core.correction_loop import AstrixDeterminismLoop, AstrixDeterminismResult
 from astrix.core.dataset_collector import AstrixDatasetCollector
+from astrix.core.dependency_graph import AstrixDependencyGraph
+from astrix.core.snapshot_manager import AstrixSnapshotManager
 from astrix.cli.formatters import render_banner, print_iteration_status, print_final_safe_output
 from astrix.cli.checker import run_local_code_check
 
@@ -90,6 +94,41 @@ def main():
 
     # Command 8: astrix install-hooks
     subparsers.add_parser("install-hooks", help="Install local Git pre-commit hook")
+
+    # Command 9: astrix undo (Atomic Snapshot Revert)
+    subparsers.add_parser("undo", help="Revert the last AI-modified file snapshot")
+
+    # Command 10: astrix snapshots
+    snap_parser = subparsers.add_parser("snapshots", help="List atomic time-travel file snapshots")
+    snap_parser.add_argument("--clear", action="store_true", help="Clear snapshot history")
+
+    # Command 11: astrix graph (Cross-File Dependency & Symbol Graph)
+    graph_parser = subparsers.add_parser("graph", help="Analyze cross-file AST dependencies and blast radius")
+    graph_parser.add_argument("path", type=str, nargs="?", default=".", help="Root directory of workspace")
+    graph_parser.add_argument("--impact", type=str, default=None, help="Calculate files impacted by modifying this target file")
+
+    # Command 12: astrix audit (Deterministic Performance & Anti-Pattern Auditor)
+    audit_parser = subparsers.add_parser("audit", help="Audit code for O(N^2) loops, N+1 SQL queries, and async leaks")
+    audit_parser.add_argument("path", type=str, nargs="?", default=".", help="File or directory to audit")
+
+    # Command 13: astrix test (Automated Regression Test Suite Synthesizer)
+    test_parser = subparsers.add_parser("test", help="Synthesize and verify standalone regression unit tests")
+    test_parser.add_argument("--target", type=str, required=True, help="Target source file to generate tests for")
+    test_parser.add_argument("--out", type=str, default=None, help="Output test file path")
+    test_parser.add_argument("--provider", type=str, default="ollama", help="LLM provider")
+    test_parser.add_argument("--model", type=str, default="qwen2.5-coder:1.5b", help="Model name")
+
+    # Multi-LLM Consensus on synthesize
+    syn_parser.add_argument("--consensus", action="store_true", help="Run Multi-LLM Compiler Arbiter across models")
+
+    # Command 14: astrix license (Cryptographic License Management)
+    lic_parser = subparsers.add_parser("license", help="Manage cryptographic Astrix license (activate, status, verify)")
+    lic_sub = lic_parser.add_subparsers(dest="lic_action", help="License action")
+    act_p = lic_sub.add_parser("activate", help="Activate a purchased license key")
+    act_p.add_argument("key", type=str, help="License key (e.g. ASTRIX-PRO-20271017-XXXX-XXXX)")
+    lic_sub.add_parser("status", help="Show active license status and features")
+    ver_p = lic_sub.add_parser("verify", help="Verify any license key offline/online")
+    ver_p.add_argument("key", type=str, help="License key to verify")
 
     args = parser.parse_args()
 
@@ -175,6 +214,134 @@ def main():
         print(f"[✔] Created Astrix configuration file: {config_path}")
         sys.exit(0)
 
+    elif args.command == "undo":
+        manager = AstrixSnapshotManager()
+        success, msg = manager.revert_last_snapshot()
+        if success:
+            print(f"[✔] {msg}")
+            sys.exit(0)
+        else:
+            print(f"[✘] {msg}")
+            sys.exit(1)
+
+    elif args.command == "snapshots":
+        manager = AstrixSnapshotManager()
+        if args.clear:
+            manager.clear_snapshots()
+            print("[✔] Cleared all atomic snapshots.")
+            sys.exit(0)
+        snaps = manager.list_snapshots()
+        print(f"\n📸 ASTRIX ATOMIC SNAPSHOTS ({len(snaps)} total)")
+        print("========================================")
+        if not snaps:
+            print("  (No snapshots recorded yet. Snapshots are created automatically before file mutations)")
+        for s in snaps[:15]:
+            import datetime
+            dt = datetime.datetime.fromtimestamp(s["timestamp"]).strftime("%Y-%m-%d %H:%M:%S")
+            print(f"  • [{s['snapshot_id']}] {dt} - {s['relative_path']} ({s['description']})")
+        print("")
+        sys.exit(0)
+
+    elif args.command == "graph":
+        graph = AstrixDependencyGraph(root_dir=args.path)
+        if args.impact:
+            impacted = graph.analyze_impact(args.impact)
+            print(f"\n💥 ASTRIX BLAST-RADIUS IMPACT ANALYSIS for [{args.impact}]")
+            print("=========================================================")
+            if not impacted:
+                print(f"[✔] Isolated module: No upstream files depend on '{args.impact}'. Safe to refactor!")
+            else:
+                print(f"[!] Warning: Modifying '{args.impact}' affects {len(impacted)} upstream file(s):")
+                for f in impacted:
+                    print(f"    └── ⚠️  {f}")
+            print("")
+        else:
+            print(graph.render_ascii_graph())
+        sys.exit(0)
+
+    elif args.command == "audit":
+        auditor = AstrixPerformanceAuditor()
+        if os.path.isfile(args.path):
+            issues = auditor.audit_file(args.path)
+        else:
+            issues = auditor.audit_workspace(args.path)
+
+        print(f"\n🔍 ASTRIX CODE HEALTH & PERFORMANCE AUDIT: [{args.path}]")
+        print("=========================================================")
+        if not issues:
+            print("[✔] 100% Clean! No O(N^2) loops, N+1 queries, async blocking calls, or SQL leaks found.")
+        else:
+            crit_count = sum(1 for i in issues if i.severity == "CRITICAL")
+            perf_count = sum(1 for i in issues if i.severity == "PERF")
+            warn_count = sum(1 for i in issues if i.severity == "WARNING")
+            print(f"[*] Found {len(issues)} issue(s) ({crit_count} Critical, {perf_count} Performance, {warn_count} Warnings):\n")
+            for i in issues:
+                icon = "🔥" if i.severity == "CRITICAL" else "⚡" if i.severity == "PERF" else "⚠️"
+                print(f"{icon} [{i.rule_code}] {i.severity}: {i.title}")
+                print(f"   Location: {i.file_path}:{i.line_number}:{i.column}")
+                print(f"   Smell: {i.description}")
+                print(f"   Fix: {i.suggested_fix}\n")
+        sys.exit(0)
+
+    elif args.command == "license":
+        from astrix.core.license_manager import AstrixLicenseManager
+        if args.lic_action == "activate":
+            res = AstrixLicenseManager.activate(args.key)
+            if res.get("valid"):
+                print("\n[✔] ASTRIX LICENSE ACTIVATED SUCCESSFULLY!")
+                print("==========================================")
+                print(f"[*] Tier:         {res.get('tier')}")
+                print(f"[*] Expires At:   {res.get('expires_at')}")
+                print(f"[*] Key:          {args.key}")
+                print(f"[*] Saved To:     {res.get('saved_to')}")
+                print("[*] Active Features:")
+                for feat in res.get("features", []):
+                    print(f"    ✔ {feat}")
+                print("")
+                sys.exit(0)
+            else:
+                print(f"\n[✘] LICENSE ACTIVATION FAILED: {res.get('message', 'Invalid key')}\n")
+                sys.exit(1)
+
+        elif args.lic_action == "status" or not args.lic_action:
+            lic = AstrixLicenseManager.get_active_license()
+            if not lic:
+                print("\n[!] No active Astrix license found on this machine.")
+                print("    Run 'astrix license activate <KEY>' or acquire one at https://astrix.com.tr/pricing\n")
+                sys.exit(1)
+            print("\n🛡️ ASTRIX ACTIVE LICENSE STATUS")
+            print("================================")
+            print(f"[*] Tier:         {lic.get('tier')} (Active)")
+            print(f"[*] License Key:  {lic.get('license_key')}")
+            print(f"[*] Expires At:   {lic.get('expires_at')}")
+            print("[*] Unlocked Capabilities:")
+            for feat in lic.get("features", []):
+                print(f"    ✔ {feat}")
+            print("")
+            sys.exit(0)
+
+        elif args.lic_action == "verify":
+            res = AstrixLicenseManager.verify_offline(args.key)
+            if res.get("valid"):
+                print(f"\n[✔] VALID: {res.get('tier')} license (Expires: {res.get('expires_at')})")
+                print(f"[*] {res.get('message')}\n")
+                sys.exit(0)
+            else:
+                print(f"\n[✘] INVALID LICENSE: {res.get('message')}\n")
+                sys.exit(1)
+
+    elif args.command == "test":
+        provider = get_provider(args.provider, model_name=args.model)
+        test_synth = AstrixTestSynthesizer(provider=provider)
+        print(f"[*] Synthesizing standalone regression unit test suite for: {args.target}...")
+        ok, out_path, summary = test_synth.generate_standalone_test_file(args.target, output_test_path=args.out)
+        if ok:
+            print(f"[✔] {summary}")
+            sys.exit(0)
+        else:
+            print(f"[✘] {summary}")
+            sys.exit(1)
+
     elif args.command == "serve":
         from server import run_server
         print(f"[*] Starting Astrix Local API Server on port {args.port}...")
@@ -195,6 +362,18 @@ def main():
             kwargs["base_url"] = args.base_url
 
         provider = get_provider(args.provider, model_name=args.model, **kwargs)
+
+        if args.consensus:
+            print("\n⚖️ Running Astrix Multi-LLM Compiler Consensus across models...")
+            arbiter = AstrixConsensusArbiter()
+            cand_p1 = provider
+            cand_p2 = get_provider("mock", model_name="fallback-astrix")
+            arbiter.providers = [cand_p1, cand_p2]
+            decision = arbiter.evaluate_candidates(args.prompt, language=args.language)
+            print(f"[*] {decision.consensus_summary}")
+            for ev in decision.evaluations:
+                print(f"    - {ev.provider_name}: Score {ev.fitness_score:.1f} ({ev.reason})")
+
         generator = AstrixCodeGenerator(provider)
 
         def status_cb(attempt, file_name, comp_res):
@@ -220,6 +399,10 @@ def main():
                 print(f"[*] {test_res.summary}")
 
             if args.output:
+                if os.path.exists(args.output):
+                    snap_mgr = AstrixSnapshotManager()
+                    snap_id = snap_mgr.take_snapshot(args.output, description=f"AI Synthesis: {args.prompt[:30]}")
+                    print(f"[*] Created safety snapshot [{snap_id}]. Run 'astrix undo' to revert anytime.")
                 with open(args.output, "w", encoding="utf-8") as f:
                     f.write(result.final_code)
                 print(f"[✔] Saved to: {os.path.abspath(args.output)}")
@@ -232,3 +415,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

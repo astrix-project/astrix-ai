@@ -3,16 +3,16 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "astrix-ai"
-version = "1.0.0"
-description = "Local-First AST & Compiler-Backed Deterministic AI Code Infrastructure"
+name = "astrix-code"
+version = "1.1.0"
+description = "Local-First AST & Compiler-Backed Deterministic AI Code Infrastructure (Supported by NVIDIA Inception)"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [
-    { name = "Astrix AI Team", email = "contact@astrix.dev" }
+    { name = "Astrix AI Team", email = "info@astrix.com.tr" }
 ]
-keywords = ["compiler", "ast", "determinism", "code-generation", "roslyn", "security", "ai-infrastructure"]
+keywords = ["compiler", "ast", "determinism", "code-generation", "roslyn", "security", "nvidia", "triton", "tensorrt", "ai-infrastructure"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -32,6 +32,7 @@ all = ["requests>=2.28.0", "rich>=13.0.0", "pyodbc>=5.0.0"]
 
 [project.scripts]
 astrix = "astrix.cli.main:main"
+astrix-code = "astrix.cli.main:main"
 astrix-check = "astrix.cli.main:run_check_cmd"
 astrix-ci = "astrix.cli.ci_guard:run_ci_guard"
 astrix-pr-bot = "astrix.cli.pr_bot:run_pr_bot"

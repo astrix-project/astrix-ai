@@ -90,7 +90,7 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
                     for d in comp_res.diagnostics:
                         print(f"      • Line {d.line}:{d.column} [{d.code}] {d.message}")
             else:
-                print(f"  [✔] {rel_path} ({lang.upper()}) → 100% Verified ({comp_res.execution_time_ms:.1f}ms)")
+                print(f"  [✔] {rel_path} ({lang.upper()}) → Verified Clean ({comp_res.execution_time_ms:.1f}ms)")
 
             results.append({
                 "file": rel_path,
@@ -108,7 +108,7 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
 
     print(f"\n================================================================================")
     if total_errors == 0:
-        print(f"✔ ASTRIX CHECK PASSED: All {total_scanned} files 100% verified clean ({elapsed_total:.1f}ms total).")
+        print(f"✔ ASTRIX CHECK PASSED: All {total_scanned} files verified clean ({elapsed_total:.1f}ms total).")
         return True, total_scanned, 0, results
     else:
         print(f"✘ ASTRIX CHECK FAILED: {total_errors} error(s) found across {total_scanned} files.")
