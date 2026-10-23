@@ -141,10 +141,26 @@ def main():
         sys.exit(0 if is_clean else 1)
 
     elif args.command == "lsp":
+        from astrix.core.license_manager import AstrixLicenseManager
+        if not AstrixLicenseManager.has_pro_access():
+            print("\n[🔒 DEVELOPER PRO GEREKLİ / PRO REQUIRED]")
+            print("=========================================")
+            print("[*] Astrix Universal LSP Server (Cursor, Windsurf, VS Code) Developer Pro lisansı gerektirir.")
+            print("[*] Lisansınızı aktif edin: astrix license activate <LISANS_ANAHTARI>")
+            print("[*] Lisans edinmek veya öğrenci erişimi için: https://astrix.com.tr/pricing\n")
+            sys.exit(1)
         from astrix.cli.lsp_server import run_lsp_server
         run_lsp_server()
 
     elif args.command == "pr-bot":
+        from astrix.core.license_manager import AstrixLicenseManager
+        if not AstrixLicenseManager.has_team_access():
+            print("\n[🔒 TEAM SAAS GEREKLİ / TEAM LICENSE REQUIRED]")
+            print("==============================================")
+            print("[*] Astrix Otomatik GitHub / GitLab PR Botu Team SaaS veya Enterprise lisansı gerektirir.")
+            print("[*] Lisansınızı aktif edin: astrix license activate <LISANS_ANAHTARI>")
+            print("[*] Takım lisansı edinmek için: https://astrix.com.tr/pricing\n")
+            sys.exit(1)
         from astrix.cli.pr_bot import run_pr_bot
         sys.exit(run_pr_bot())
 
@@ -167,6 +183,12 @@ def main():
             sys.exit(0)
 
     elif args.command == "install-hooks":
+        from astrix.core.license_manager import AstrixLicenseManager
+        if not AstrixLicenseManager.has_pro_access():
+            print("\n[🔒 DEVELOPER PRO GEREKLİ / PRO REQUIRED]")
+            print("[*] Otomatik Git Pre-Commit engelleme kancası Developer Pro lisansı gerektirir.")
+            print("[*] Lisansınızı aktif edin: astrix license activate <LISANS_ANAHTARI>\n")
+            sys.exit(1)
         git_dir = os.path.join(os.getcwd(), ".git")
         if not os.path.exists(git_dir):
             print("[!] Error: No .git directory found in current path.")

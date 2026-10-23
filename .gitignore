@@ -48,7 +48,17 @@ env/
 *.jsonl
 storage/
 
-# 5. OS & Editor Artifacts
+# 5. Private Marketing & Investor Assets
+marketing/
+astrix_aws_instagram_post.png
+*.pdf
+
+# 6. Internal GPU Benchmarks & Cloud Infra Prototype
+astrix/benchmarks/
+astrix/cloud/
+nvidia_gpu_benchmark*
+
+# 7. OS & Editor Artifacts
 .DS_Store
 Thumbs.db
 desktop.ini

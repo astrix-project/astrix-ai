@@ -62,17 +62,34 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
     print(f"[*] Files Queued: {total_scanned} files | Engine: Local CPU (0 Server Cost)\n")
 
     security_sentry = SecuritySentry()
+    from astrix.core.license_manager import AstrixLicenseManager
+    is_pro = AstrixLicenseManager.has_pro_access()
 
     for file_path, lang in files_to_scan:
         rel_path = os.path.relpath(file_path, target_path) if os.path.isdir(target_path) else os.path.basename(file_path)
         
+        # Free Community Tier gates: C# Roslyn and SQL Compiler checks require Developer Pro
+        if lang in ("csharp", "sql") and not is_pro:
+            print(f"  [🔒 PRO] {rel_path} ({lang.upper()}) → C# Roslyn & SQL derin denetimi Developer Pro lisansı gerektirir.")
+            print(f"           Aktifleştirmek için: astrix license activate <LISANS_ANAHTARI>")
+            results.append({
+                "file": rel_path,
+                "language": lang,
+                "is_success": False,
+                "duration_ms": 0.0,
+                "errors": 1,
+                "locked": True
+            })
+            total_errors += 1
+            continue
+
         try:
             with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
                 code_content = f.read()
 
             engine = CompilerEngineFactory.get_engine(lang)
             comp_res: CompilationResult = engine.compile_and_analyze(code_content)
-            sec_diags = security_sentry.scan(code_content, lang) if "test" not in rel_path else []
+            sec_diags = security_sentry.scan(code_content, lang) if (is_pro and "test" not in rel_path) else []
             comp_res.diagnostics.extend(sec_diags)
 
             error_count = sum(1 for d in comp_res.diagnostics if d.severity == DiagnosticSeverity.ERROR)

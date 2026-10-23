@@ -154,3 +154,26 @@ class AstrixLicenseManager:
             return None
         except Exception:
             return None
+
+    @classmethod
+    def get_tier(cls) -> str:
+        """
+        Returns active tier name: 'COMMUNITY', 'PRO', 'TEAM', or 'ENTERPRISE'.
+        """
+        lic = cls.get_active_license()
+        if lic and lic.get("valid"):
+            return str(lic.get("tier", "COMMUNITY")).upper()
+        return "COMMUNITY"
+
+    @classmethod
+    def has_pro_access(cls) -> bool:
+        return cls.get_tier() in ("PRO", "TEAM", "ENTERPRISE")
+
+    @classmethod
+    def has_team_access(cls) -> bool:
+        return cls.get_tier() in ("TEAM", "ENTERPRISE")
+
+    @classmethod
+    def has_enterprise_access(cls) -> bool:
+        return cls.get_tier() == "ENTERPRISE"
+

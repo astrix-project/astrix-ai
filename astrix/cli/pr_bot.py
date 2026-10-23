@@ -93,6 +93,10 @@ def run_pr_bot():
     else:
         comment_lines.append("> 🚀 **All code passes Layer 2 Roslyn, Python AST, and Security validation.** Safe for production merge.")
 
+    comment_lines.append("")
+    comment_lines.append("---")
+    comment_lines.append("<sub>⚡ Verified by [Astrix AI](https://astrix.com.tr) &bull; Supported by NVIDIA Inception & AWS Activate</sub>")
+
     comment_body = "\n".join(comment_lines)
     logger.info("\n" + comment_body)
 

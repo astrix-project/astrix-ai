@@ -7,10 +7,13 @@ Official NVIDIA Inception Stack Integration:
 
 from .triton_client import AstrixTritonClient, TritonInferenceProvider
 from .tensorrt_engine import TensorRTLLMEngine, TensorRTLLMProvider
+from .nemo_guardrails_bridge import AstrixNeMoGuardrailsBridge, nemo_bridge
 
 __all__ = [
     "AstrixTritonClient",
     "TritonInferenceProvider",
     "TensorRTLLMEngine",
     "TensorRTLLMProvider",
+    "AstrixNeMoGuardrailsBridge",
+    "nemo_bridge",
 ]
