@@ -1,5 +1,5 @@
 import unittest
-from astrix.compiler.security_sentry import SecuritySentry
+from astrix.compiler.security_sentry import SecuritySentry, is_test_path
 
 
 class TestSecuritySentry(unittest.TestCase):
@@ -38,6 +38,18 @@ class TestSecuritySentry(unittest.TestCase):
         diags = self.sentry.scan(clean_code, "python")
         self.assertEqual(len(diags), 0)
 
+
+
+class TestIsTestPath(unittest.TestCase):
+
+    def test_fixture_locations_are_recognised(self):
+        for path in ("./tests/test_x.py", "tests\\helpers.py", "pkg/foo_test.py",
+                     "test_utils.py", "web/app.spec.ts", "src/__tests__/a.js"):
+            self.assertTrue(is_test_path(path), path)
+
+    def test_regular_sources_are_scanned(self):
+        for path in ("src/app.py", "latest.py", "contest/score.py", "astrix/cli/main.py"):
+            self.assertFalse(is_test_path(path), path)
 
 if __name__ == "__main__":
     unittest.main()

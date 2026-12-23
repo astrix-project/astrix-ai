@@ -14,7 +14,7 @@ from typing import List, Dict, Any, Tuple
 from astrix import __version__
 from astrix.compiler.factory import CompilerEngineFactory
 from astrix.compiler.base import CompilationResult, DiagnosticSeverity
-from astrix.compiler.security_sentry import SecuritySentry
+from astrix.compiler.security_sentry import SecuritySentry, is_test_path
 
 SUPPORTED_EXTENSIONS = {
     ".cs": "csharp",
@@ -90,7 +90,7 @@ def run_local_code_check(target_path: str, verbose: bool = False) -> Tuple[bool,
 
             engine = CompilerEngineFactory.get_engine(lang)
             comp_res: CompilationResult = engine.compile_and_analyze(code_content)
-            sec_diags = security_sentry.scan(code_content, lang) if (is_pro and "test" not in rel_path) else []
+            sec_diags = security_sentry.scan(code_content, lang) if (is_pro and not is_test_path(file_path)) else []
             comp_res.diagnostics.extend(sec_diags)
 
             error_count = sum(1 for d in comp_res.diagnostics if d.severity == DiagnosticSeverity.ERROR)
