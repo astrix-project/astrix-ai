@@ -10,6 +10,7 @@ import sys
 import json
 import logging
 from typing import Dict, Any, Optional
+from astrix import __version__
 from astrix.compiler.factory import CompilerEngineFactory
 from astrix.compiler.security_sentry import SecuritySentry
 
@@ -61,7 +62,7 @@ class AstrixLanguageServer:
                     },
                     "serverInfo": {
                         "name": "Astrix AI Deterministic Language Server",
-                        "version": "1.0.0"
+                        "version": __version__
                     }
                 }
             }

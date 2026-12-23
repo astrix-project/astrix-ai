@@ -1,16 +1,11 @@
-version: '3.8'
-
+# Runs a one-off `astrix check` against the current directory.
+#   docker compose run --rm astrix
+#   docker compose run --rm astrix audit /workspace
 services:
-  astrix-core:
+  astrix:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: astrix-ai-core
-    ports:
-      - "8000:8000"
-    environment:
-      - PYTHONUNBUFFERED=1
-      - PORT=8000
-    restart: unless-stopped
+    image: astrix-ai
     volumes:
-      - .:/app
+      - .:/workspace:ro

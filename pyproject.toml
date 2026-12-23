@@ -1,21 +1,22 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "astrix-code"
-version = "1.1.0"
+dynamic = ["version"]
 description = "Local-First AST & Compiler-Backed Deterministic AI Code Infrastructure (Supported by NVIDIA Inception)"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Astrix AI Team", email = "info@astrix.com.tr" }
 ]
 keywords = ["compiler", "ast", "determinism", "code-generation", "roslyn", "security", "nvidia", "triton", "tensorrt", "ai-infrastructure"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
     "Operating System :: OS Independent",
     "Topic :: Software Development :: Compilers",
     "Topic :: Software Development :: Quality Assurance",
@@ -37,3 +38,17 @@ astrix-check = "astrix.cli.main:run_check_cmd"
 astrix-ci = "astrix.cli.ci_guard:run_ci_guard"
 astrix-pr-bot = "astrix.cli.pr_bot:run_pr_bot"
 astrix-lsp = "astrix.cli.lsp_server:run_lsp_server"
+
+[project.urls]
+Homepage = "https://astrix.com.tr"
+Source = "https://github.com/astrix-project/astrix-ai"
+
+[tool.setuptools.dynamic]
+version = { attr = "astrix.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["astrix", "astrix.*"]
+exclude = [
+    "astrix.public*", "astrix.src*", "astrix.storage*", "astrix.vendor*",
+    "astrix.cloud*", "astrix.benchmarks*", "astrix.tests*", "astrix.migrations*",
+]

@@ -9,9 +9,31 @@ Intercepts LLM-generated code before compilation or execution to detect:
 4. Shell injection and unescaped process executions.
 """
 
+import os
 import re
 from typing import List
 from astrix.compiler.base import Diagnostic, DiagnosticSeverity
+
+
+_TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs"}
+
+
+def is_test_path(path: str) -> bool:
+    """
+    True for test sources (files under a test directory, or named test_*.py,
+    *_test.py, *.test.ts, *.spec.js, ...). These intentionally contain fake
+    secrets and dangerous calls as fixtures, so the Security Sentry skips them.
+    """
+    parts = [p.lower() for p in re.split(r"[\\/]+", os.path.normpath(path)) if p]
+    if any(p in _TEST_DIR_NAMES for p in parts[:-1]):
+        return True
+    name = parts[-1] if parts else ""
+    stem = name.rsplit(".", 1)[0]
+    return (
+        stem.startswith("test_")
+        or stem.endswith("_test")
+        or stem.endswith((".test", ".spec"))
+    )
 
 
 class SecuritySentry:

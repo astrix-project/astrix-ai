@@ -1,8 +1,8 @@
 {
   "name": "astrix-vscode-extension",
   "displayName": "Astrix AI — Local Deterministic Code Guard",
-  "description": "Zero-server-cost local compiler verification, inline ghost text & AI determinism loop for VS Code.",
-  "version": "1.1.0",
+  "description": "Local syntax, scope and security checks for Python, C#, TypeScript/JavaScript and SQL, shown in the Problems panel.",
+  "version": "1.1.1",
   "publisher": "AstrixCode",
   "icon": "icon.png",
   "engines": {
@@ -10,12 +10,17 @@
   },
   "categories": [
     "Linters",
-    "Programming Languages",
-    "Testing",
-    "Snippets"
+    "Programming Languages"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "onLanguage:python",
+    "onLanguage:csharp",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:sql",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onView:astrix.sidebarView"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -27,12 +32,12 @@
       },
       {
         "command": "astrix.checkWorkspace",
-        "title": "Astrix: Verify Workspace (Zero Server Cost)",
+        "title": "Astrix: Verify Workspace",
         "category": "Astrix AI"
       },
       {
         "command": "astrix.selfHealSelection",
-        "title": "Astrix: Self-Heal Code Selection (Compiler Loop)",
+        "title": "Astrix: Self-Heal Code Selection (coming soon)",
         "category": "Astrix AI"
       },
       {
@@ -49,20 +54,10 @@
         "command": "astrix.showGraph",
         "title": "Astrix: Inspect Cross-File Symbol Dependency Graph",
         "category": "Astrix AI"
-      },
-      {
-        "command": "astrix.activateLicense",
-        "title": "Astrix: Activate License Key (Pro / Team / Enterprise)",
-        "category": "Astrix AI"
       }
     ],
     "menus": {
       "editor/context": [
-        {
-          "command": "astrix.selfHealSelection",
-          "when": "editorHasSelection",
-          "group": "astrix@1"
-        },
         {
           "command": "astrix.auditPerformance",
           "group": "astrix@2"
@@ -94,27 +89,30 @@
     "configuration": {
       "title": "Astrix AI",
       "properties": {
-        "astrix.enableInlineCompletion": {
-          "type": "boolean",
-          "default": true,
-          "description": "Enable real-time inline ghost text code suggestions (accepted with Tab)"
-        },
-        "astrix.provider": {
-          "type": "string",
-          "default": "ollama",
-          "description": "LLM Provider (ollama, triton, tensorrt, mock, openai, anthropic)"
-        },
-        "astrix.model": {
-          "type": "string",
-          "default": "qwen2.5-coder:1.5b",
-          "description": "Model identifier"
-        },
-        "astrix.licenseKey": {
+        "astrix.pythonPath": {
           "type": "string",
           "default": "",
-          "description": "Astrix AI Pro Enterprise License Key"
+          "scope": "machine-overridable",
+          "description": "Python interpreter that has the astrix-code package installed. Empty uses 'python' on Windows and 'python3' elsewhere."
+        },
+        "astrix.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Verify supported files automatically when they are saved."
+        },
+        "astrix.enableInlineCompletion": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "**Experimental.** Show a few fixed local snippet completions. These are not AI-generated suggestions."
         }
       }
     }
-  }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astrix-project/astrix-ai.git",
+    "directory": "vscode-extension"
+  },
+  "homepage": "https://astrix.com.tr"
 }

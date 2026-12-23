@@ -6,6 +6,7 @@ AST NodeVisitor for scope, symbol resolution, and undefined identifier detection
 """
 
 import ast
+import builtins
 import time
 from typing import List, Set, Dict
 from astrix.compiler.base import (
@@ -15,8 +16,9 @@ from astrix.compiler.base import (
     DiagnosticSeverity
 )
 
-# Standard Python built-in functions, types, and constants
-PYTHON_BUILTINS: Set[str] = {
+# Names kept explicitly so results do not depend on the interpreter running the
+# checker (e.g. newer builtins checked under an older Python).
+_EXTRA_PYTHON_NAMES: Set[str] = {
     "abs", "aiter", "all", "anext", "any", "ascii", "bin", "bool", "breakpoint",
     "bytearray", "bytes", "callable", "chr", "classmethod", "compile", "complex",
     "delattr", "dict", "dir", "divmod", "enumerate", "eval", "exec", "filter",
@@ -30,6 +32,16 @@ PYTHON_BUILTINS: Set[str] = {
     "KeyError", "IndexError", "AttributeError", "RuntimeError", "StopIteration",
     "FileNotFoundError", "ZeroDivisionError", "IOError", "ImportError"
 }
+
+# Implicit module-level names available in every module.
+_MODULE_DUNDERS: Set[str] = {
+    "__name__", "__file__", "__doc__", "__package__", "__spec__", "__loader__",
+    "__builtins__", "__path__", "__annotations__", "__debug__",
+}
+
+# Every name the running interpreter exposes from `builtins` (all exception
+# classes such as NotImplementedError, OSError, ExceptionGroup, etc.).
+PYTHON_BUILTINS: Set[str] = set(dir(builtins)) | _EXTRA_PYTHON_NAMES | _MODULE_DUNDERS
 
 
 class PythonScopeVisitor(ast.NodeVisitor):

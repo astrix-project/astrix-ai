@@ -9,7 +9,31 @@ in Alpaca, ShareGPT, or Hugging Face dataset formats.
 import json
 import os
 import time
+import re
 from typing import Dict, Any, List, Optional
+
+REDACTED = "[REDACTED_SECRET]"
+
+# (pattern, replacement) pairs. Keyed assignments keep the key name so the
+# sample stays readable; bare tokens are replaced entirely.
+SECRET_PATTERNS = [
+    (
+        re.compile(r'(?i)\b(api[_-]?key|secret|password|token|bearer)(\s*[:=]\s*)["\']?[a-zA-Z0-9_\-\.]{8,}["\']?'),
+        r'\1\2"' + REDACTED + '"',
+    ),
+    (re.compile(r'sk-[a-zA-Z0-9_\-]{20,}'), REDACTED),
+    (re.compile(r'ghp_[A-Za-z0-9]{20,}'), REDACTED),
+    (re.compile(r'AKIA[0-9A-Z]{16}'), REDACTED),
+]
+
+
+def scrub_secrets(text: str) -> str:
+    if not text:
+        return text
+    scrubbed = text
+    for pat, repl in SECRET_PATTERNS:
+        scrubbed = pat.sub(repl, scrubbed)
+    return scrubbed
 
 
 class AstrixDatasetCollector:
@@ -32,11 +56,15 @@ class AstrixDatasetCollector:
         Appends a fine-tuning sample in OpenAI / Alpaca JSONL format.
         """
         try:
+            clean_prompt = scrub_secrets(user_prompt)
+            clean_error = scrub_secrets(error_log)
+            clean_code = scrub_secrets(corrected_code)
+
             sample = {
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "language": language,
-                "user_prompt": user_prompt,
-                "error_diagnostics": error_log,
+                "user_prompt": clean_prompt,
+                "error_diagnostics": clean_error,
                 "attempt_number": attempt,
                 "messages": [
                     {
@@ -45,11 +73,11 @@ class AstrixDatasetCollector:
                     },
                     {
                         "role": "user",
-                        "content": f"Compiler Error Log:\n{error_log}\n\nFix the code."
+                        "content": f"Compiler Error Log:\n{clean_error}\n\nFix the code."
                     },
                     {
                         "role": "assistant",
-                        "content": corrected_code
+                        "content": clean_code
                     }
                 ]
             }

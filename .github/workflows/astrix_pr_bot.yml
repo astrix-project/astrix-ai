@@ -24,7 +24,7 @@ jobs:
       - name: Install Astrix Code Engine
         run: |
           python -m pip install --upgrade pip
-          pip install astrix-code
+          pip install .  # this checkout, not the published PyPI release
 
       - name: Run Astrix Deterministic PR Reviewer Bot
         env:

@@ -13,7 +13,7 @@ import logging
 import urllib.request
 from typing import List, Dict, Any
 from astrix.compiler.factory import CompilerEngineFactory
-from astrix.compiler.security_sentry import SecuritySentry
+from astrix.compiler.security_sentry import SecuritySentry, is_test_path
 
 logging.basicConfig(level=logging.INFO, format="[Astrix PR Bot] %(message)s")
 logger = logging.getLogger("Astrix.PRBot")
@@ -59,7 +59,7 @@ def run_pr_bot():
 
         engine = CompilerEngineFactory.get_engine(ext)
         comp_res = engine.compile_and_analyze(content)
-        sec_diags = security_sentry.scan(content, ext)
+        sec_diags = [] if is_test_path(path) else security_sentry.scan(content, ext)
 
         file_errors = [d for d in comp_res.diagnostics if d.severity.name == "ERROR"]
         total_errors += len(file_errors)

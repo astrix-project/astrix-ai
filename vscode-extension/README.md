@@ -1,46 +1,52 @@
-# Astrix AI — Local Deterministic Code Guard
+# Astrix AI — Local Code Guard for VS Code
 
-> **Zero-Server-Cost Local Compiler Verification & AI Determinism Loop for VS Code.**
+Runs the Astrix AI checker on your machine and shows the results in the **Problems** panel. Your code is not sent anywhere for these checks.
 
-Astrix AI bridges large language models and deterministic local compilers. It actively monitors, compiles, and verifies your codebase directly on your machine without hallucinated syntax or broken database queries.
+> **Status: early preview.** Checks are lightweight static analysis, not full compilers. See *What is checked* below.
 
----
+## Requirements
 
-## ⚡ Key Features
+- Python 3.8 or newer
+- The Astrix CLI package:
 
-- **Local AST & Compiler Guard**: Instantly catches compile-time errors in Python, C#, TypeScript, JavaScript, and Go.
-- **SQL Schema Locking**: Verifies queries against live or cached schemas before execution, preventing invalid column or syntax crashes.
-- **Self-Healing Code Loop**: Integrates with local LLM runners (Ollama, local models) to automatically synthesize fixes and verify them through compiler feedback.
-- **100% Privacy & Zero Server Cost**: Runs entirely on your local CPU / machine. No proprietary source code leaves your workstation.
+  ```bash
+  pip install astrix-code
+  ```
 
----
+- Optional: Docker, only for features that execute generated code in a sandbox. Without a running Docker daemon those features refuse to run.
 
-## 🚀 Quick Start
+If the extension cannot find the package it shows a warning with the install command. If you use a virtual environment, set `astrix.pythonPath` to that interpreter.
 
-1. Install the **Astrix AI** extension from the Visual Studio Code Marketplace.
-2. Open any supported workspace or file.
-3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run:
-   - `Astrix: Verify Current File (Local CPU)`
-   - `Astrix: Verify Workspace (Zero Server Cost)`
-4. Astrix automatically reports diagnostic warnings and errors directly inside the VS Code Problems panel.
+## What is checked
 
----
+| Language | Check |
+| :--- | :--- |
+| Python | Syntax via Python's `ast`, plus undefined names |
+| C# | Lightweight pattern-based checks (brackets, common missing `using`, semicolons). Not Roslyn. |
+| TypeScript / JavaScript | Bracket balance only. Not a type checker. |
+| SQL | Syntax/schema check against a local SQL Server when one is reachable. |
 
-## ⚙️ Configuration
+## Commands
 
-Customize provider and models in your VS Code `settings.json`:
+Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`):
 
-```json
-{
-  "astrix.provider": "ollama",
-  "astrix.model": "qwen2.5-coder:1.5b"
-}
-```
+- `Astrix: Verify Current File (Local AST)`
+- `Astrix: Verify Workspace`
+- `Astrix: Run Code Health & Performance Audit`
+- `Astrix: Inspect Cross-File Symbol Dependency Graph`
+- `Astrix: Time-Travel Undo Last AI Mutation`
 
----
+Supported files are also checked automatically when saved.
 
-## 🌐 Community & Enterprise Support
+## Settings
 
-- **Website**: [https://astrix.com.tr](https://astrix.com.tr)
-- **Technical Support**: [support@astrix.com.tr](mailto:support@astrix.com.tr)
-- **Enterprise Licensing**: [sales@astrix.com.tr](mailto:sales@astrix.com.tr)
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `astrix.pythonPath` | `""` | Interpreter with `astrix-code` installed. Empty uses `python` on Windows, `python3` elsewhere. |
+| `astrix.checkOnSave` | `true` | Verify supported files on save. |
+| `astrix.enableInlineCompletion` | `false` | Experimental fixed snippets. Not AI-generated. |
+
+## Support
+
+- Website: [https://astrix.com.tr](https://astrix.com.tr)
+- Support: [support@astrix.com.tr](mailto:support@astrix.com.tr)

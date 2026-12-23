@@ -196,10 +196,11 @@ def main():
         hooks_dir = os.path.join(git_dir, "hooks")
         os.makedirs(hooks_dir, exist_ok=True)
         hook_path = os.path.join(hooks_dir, "pre-commit")
+        py_bin = sys.executable.replace("\\", "/")
         hook_content = (
             "#!/bin/sh\n"
             "# Astrix AI Local Deterministic Pre-Commit Hook\n"
-            "python -m astrix.cli.main check .\n"
+            f'"{py_bin}" -m astrix.cli.main check .\n'
             "if [ $? -ne 0 ]; then\n"
             "    echo '✘ ASTRIX CHECK FAILED: Commit aborted locally.'\n"
             "    exit 1\n"
@@ -365,7 +366,15 @@ def main():
             sys.exit(1)
 
     elif args.command == "serve":
-        from server import run_server
+        try:
+            from server import run_server
+        except ImportError:
+            print(
+                "[!] 'astrix serve' is not available in this release: the API server module is not included.\n"
+                "    Use 'astrix check', 'astrix lsp' or the VS Code extension instead.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
         print(f"[*] Starting Astrix Local API Server on port {args.port}...")
         run_server(port=args.port)
 
