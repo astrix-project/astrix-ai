@@ -35,7 +35,7 @@ class AstrixMSSQLManager:
         Creates and returns a connection to AstrixDB.
         """
         try:
-            conn = pyodbc.connect(DEFAULT_CONN_STR, timeout=5)
+            conn = pyodbc.connect(self.connection_string, timeout=5)
             return conn
         except Exception as e:
             logger.warning(f"Could not connect to SQL Server: {e}")
@@ -47,7 +47,7 @@ class AstrixMSSQLManager:
         """
         # Step 1: Ensure database exists
         try:
-            master_conn_str = DEFAULT_CONN_STR.replace("DATABASE=AstrixDB;", "DATABASE=master;")
+            master_conn_str = self.connection_string.replace("DATABASE=AstrixDB;", "DATABASE=master;")
             conn = pyodbc.connect(master_conn_str, autocommit=True, timeout=5)
             cursor = conn.cursor()
             cursor.execute("IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'AstrixDB') CREATE DATABASE AstrixDB;")

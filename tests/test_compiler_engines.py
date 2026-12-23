@@ -43,6 +43,21 @@ class TestPythonCompilerEngine(unittest.TestCase):
         self.assertTrue(any(d.code == "PY_UNDEFINED_SYMBOL" for d in res.diagnostics))
 
 
+class TestPythonBuiltins(unittest.TestCase):
+
+    def test_builtin_exceptions_and_module_dunders_are_known(self):
+        code = (
+            "class A:\n"
+            "    def m(self):\n"
+            "        raise NotImplementedError\n"
+            "try:\n"
+            "    pass\n"
+            "except (OSError, PermissionError) as e:\n"
+            "    print(e, __spec__, __package__)\n"
+        )
+        result = PythonCompilerEngine().compile_and_analyze(code)
+        self.assertTrue(result.is_success, [d.message for d in result.diagnostics])
+
 class TestCSharpCompilerEngine(unittest.TestCase):
 
     def setUp(self):

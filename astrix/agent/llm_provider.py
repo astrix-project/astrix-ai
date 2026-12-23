@@ -15,7 +15,43 @@ import json
 import logging
 import os
 from typing import Dict, Any, Optional
+from urllib.parse import urlparse
 import requests
+
+# Hosts whose own API key may be picked up from the environment automatically.
+# Any other endpoint only ever receives an explicit key or ASTRIX_LLM_API_KEY,
+# so e.g. OPENAI_API_KEY is never sent to a third-party or local server.
+_HOST_KEY_ENV = {
+    "api.openai.com": "OPENAI_API_KEY",
+    "api.deepseek.com": "DEEPSEEK_API_KEY",
+    "api.groq.com": "GROQ_API_KEY",
+    "api.together.xyz": "TOGETHER_API_KEY",
+}
+_CUSTOM_ENDPOINT_KEY_ENV = "ASTRIX_LLM_API_KEY"
+_LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def _endpoint_host(base_url: str) -> str:
+    """Validates an OpenAI-compatible base URL and returns its lower-cased host."""
+    parsed = urlparse(base_url)
+    host = (parsed.hostname or "").lower()
+    if not host:
+        raise ValueError(f"Invalid LLM endpoint URL: '{base_url}'.")
+    if parsed.scheme == "https":
+        return host
+    if parsed.scheme == "http" and host in _LOCAL_HOSTS:
+        return host
+    raise ValueError(
+        f"Refusing to send prompts to '{base_url}': remote LLM endpoints must use https:// "
+        "(plain http:// is only allowed for localhost)."
+    )
+
+
+def _resolve_api_key(host: str, explicit_key: Optional[str]) -> str:
+    if explicit_key:
+        return explicit_key
+    env_name = _HOST_KEY_ENV.get(host, _CUSTOM_ENDPOINT_KEY_ENV)
+    return os.getenv(env_name) or ""
 
 logger = logging.getLogger("Astrix.LLMProvider")
 
@@ -151,18 +187,19 @@ class GenericOpenAIProvider(BaseLLMProvider):
         api_key: Optional[str] = None,
         base_url: Optional[str] = None
     ):
-        super().__init__(
-            model_name,
-            api_key or os.getenv("OPENAI_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or "dummy-key"
-        )
-        self.base_url = (base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        resolved_url = (base_url or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
+        self.host = _endpoint_host(resolved_url)
+        super().__init__(model_name, _resolve_api_key(self.host, api_key))
+        self.base_url = resolved_url
 
     def generate(self, system_prompt: str, prompt: str) -> str:
+        if not self.api_key and self.host not in _LOCAL_HOSTS:
+            env_name = _HOST_KEY_ENV.get(self.host, _CUSTOM_ENDPOINT_KEY_ENV)
+            raise ValueError(f"API key is not configured for {self.host}. Set {env_name}.")
         url = f"{self.base_url}/chat/completions"
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json"
-        }
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
         payload = {
             "model": self.model_name,
             "response_format": {"type": "json_object"},
@@ -272,8 +309,11 @@ class GeminiProvider(BaseLLMProvider):
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is required for GeminiProvider.")
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent?key={self.api_key}"
-        headers = {"Content-Type": "application/json"}
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model_name}:generateContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key
+        }
         payload = {
             "contents": [
                 {

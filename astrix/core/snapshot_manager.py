@@ -38,6 +38,15 @@ class AstrixSnapshotManager:
 
     def _ensure_storage(self):
         os.makedirs(self.snapshots_dir, exist_ok=True)
+        # Protect .astrix snapshots and index from accidental git commits (protects secrets)
+        astrix_root = os.path.dirname(self.snapshots_dir)
+        gitignore_path = os.path.join(astrix_root, ".gitignore")
+        if not os.path.exists(gitignore_path):
+            try:
+                with open(gitignore_path, "w", encoding="utf-8") as gf:
+                    gf.write("*\n")
+            except Exception:
+                pass
         if not os.path.exists(self.index_file):
             with open(self.index_file, "w", encoding="utf-8") as f:
                 json.dump([], f)
@@ -59,6 +68,11 @@ class AstrixSnapshotManager:
         Returns unique snapshot_id.
         """
         abs_path = os.path.abspath(file_path)
+        real_workspace = os.path.realpath(self.workspace_root)
+        real_target = os.path.realpath(abs_path)
+        if not real_target.startswith(real_workspace + os.sep) and real_target != real_workspace:
+            raise PermissionError(f"Security Violation: Target file [{file_path}] is outside workspace root [{self.workspace_root}].")
+
         if not os.path.exists(abs_path):
             raise FileNotFoundError(f"Target file does not exist: {file_path}")
 
@@ -97,6 +111,12 @@ class AstrixSnapshotManager:
         last_record = index.pop()
         target_file = last_record["file_path"]
         content = last_record["original_content"]
+
+        # Security check: verify that target_file strictly resides within workspace_root
+        real_workspace = os.path.realpath(self.workspace_root)
+        real_target = os.path.realpath(target_file)
+        if not real_target.startswith(real_workspace + os.sep) and real_target != real_workspace:
+            return False, f"Security Violation: Target file [{target_file}] is outside workspace root [{self.workspace_root}]."
 
         try:
             os.makedirs(os.path.dirname(target_file), exist_ok=True)

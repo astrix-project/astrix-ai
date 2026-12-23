@@ -42,5 +42,28 @@ class TestDatasetExporter(unittest.TestCase):
                 os.remove(out_path)
 
 
+
+class TestScrubSecrets(unittest.TestCase):
+
+    def test_plain_text_is_unchanged(self):
+        from astrix.core.dataset_collector import scrub_secrets
+        self.assertEqual(scrub_secrets("def helper(): return 42"), "def helper(): return 42")
+
+    def test_known_secret_shapes_are_redacted(self):
+        from astrix.core.dataset_collector import scrub_secrets
+        samples = [
+            'api_key = "abcdef123456"',
+            'OpenAI(api_key="sk-abcdefghijklmnopqrstuvwxyz12")',
+            "TOKEN = 'ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ12'",
+            'AWS = "AKIAIOSFODNN7EXAMPLE"',
+        ]
+        for text in samples:
+            out = scrub_secrets(text)
+            self.assertIn("[REDACTED_SECRET]", out, text)
+            self.assertNotIn("abcdef123456", out)
+            self.assertNotIn("abcdefghijklmnopqrstuvwxyz12", out)
+            self.assertNotIn("ABCDEFGHIJKLMNOPQRSTUVWXYZ12", out)
+            self.assertNotIn("IOSFODNN7EXAMPLE", out)
+
 if __name__ == "__main__":
     unittest.main()
